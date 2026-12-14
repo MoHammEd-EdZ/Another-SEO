@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://another-seo.dev/schemas/finding.schema.json",
+  "title": "Another SEO finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "ruleId",
+    "source",
+    "judgment",
+    "title",
+    "pillar",
+    "severity",
+    "confidence",
+    "scope",
+    "evidence",
+    "impact",
+    "whyItMatters",
+    "fix",
+    "verify",
+    "references",
+    "tags",
+    "i18nKey",
+    "status"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z]{2}-[0-9]{3}:[a-f0-9]{12}$" },
+    "ruleId": { "type": "string", "pattern": "^[A-Z]{2}-[0-9]{3}$" },
+    "source": { "enum": ["engine", "manual", "import", "connector"] },
+    "judgment": { "type": "boolean" },
+    "title": { "type": "string", "minLength": 1 },
+    "pillar": {
+      "enum": [
+        "structure",
+        "experience",
+        "authority",
+        "relevance",
+        "conversion",
+        "horizon"
+      ]
+    },
+    "severity": { "enum": ["critical", "high", "medium", "low"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url"],
+      "properties": {
+        "type": { "enum": ["page", "site"] },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "evidence": { "type": "object" },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["traffic", "conversion", "effort"],
+      "properties": {
+        "traffic": { "enum": ["high", "medium", "low"] },
+        "conversion": { "enum": ["high", "medium", "low"] },
+        "effort": { "enum": ["high", "medium", "low"] }
+      }
+    },
+    "whyItMatters": { "type": "string" },
+    "fix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "steps", "owner"],
+      "properties": {
+        "summary": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "owner": {
+          "enum": ["developer", "content", "marketer", "designer", "analyst"]
+        }
+      }
+    },
+    "verify": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "expected"],
+      "properties": {
+        "method": { "type": "string" },
+        "expected": { "type": "string" }
+      }
+    },
+    "references": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "i18nKey": { "type": "string" },
+    "status": { "enum": ["open", "fixed", "accepted", "false-positive"] },
+    "firstSeen": { "type": "string", "format": "date-time" },
+    "lastSeen": { "type": "string", "format": "date-time" }
+  }
+}

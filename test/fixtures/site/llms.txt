@@ -1,0 +1,8 @@
+# Acme Analytics
+
+> Acme Analytics is product analytics for small teams.
+
+## Docs
+
+- [About](http://127.0.0.1/about.html): who we are
+- [Pricing](http://127.0.0.1/product.html): plans and pricing

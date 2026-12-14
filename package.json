@@ -1,0 +1,62 @@
+{
+  "name": "another-seo",
+  "version": "0.1.0",
+  "description": "Open SEO, GEO and AEO operating system for coding agents",
+  "type": "module",
+  "bin": {
+    "aseo": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "skills",
+    "roles",
+    "strategy",
+    "schemas",
+    "README.md",
+    "README.ar.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint:skills": "node scripts/lint-skills.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "agent-skills",
+    "claude-code",
+    "opencode",
+    "codex",
+    "cursor",
+    "technical-seo",
+    "ai-search"
+  ],
+  "author": "Another SEO contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "commander": "^12.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://another-seo.dev/schemas/config.schema.json",
+  "title": "Another SEO workspace configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "model", "lang", "maxPages", "network", "safety"],
+  "properties": {
+    "version": { "const": 1 },
+    "model": {
+      "enum": [
+        "saas",
+        "local",
+        "ecommerce",
+        "publisher",
+        "agency",
+        "marketplace",
+        "default"
+      ]
+    },
+    "lang": { "type": "string", "minLength": 2, "maxLength": 16 },
+    "maxPages": { "type": "integer", "minimum": 1, "maximum": 5000 },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fieldData", "checkExternal", "connectors"],
+      "properties": {
+        "fieldData": { "type": "boolean" },
+        "checkExternal": { "type": "boolean" },
+        "connectors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "gsc",
+              "ga4",
+              "bing",
+              "pagespeed",
+              "dataforseo",
+              "shopify",
+              "posthog",
+              "gbp"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "readOnlyByDefault",
+        "requireApprovalForWrites",
+        "maxPagesPerRun"
+      ],
+      "properties": {
+        "readOnlyByDefault": { "const": true },
+        "requireApprovalForWrites": { "const": true },
+        "maxPagesPerRun": { "type": "integer", "minimum": 1, "maximum": 5000 }
+      }
+    }
+  }
+}

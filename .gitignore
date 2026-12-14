@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.seo/
+.another-seo/
+*.tgz
+.env
+.env.*
+*.log
+test/tmp/
+.DS_Store
+Thumbs.db
