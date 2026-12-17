@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="evidenceArTitle evidenceArDesc">
+  <title id="evidenceArTitle">الأدلة تبقى مفصولة</title>
+  <desc id="evidenceArDesc">خمس فئات للأدلة: مقاس بالمحرك، ومستورد من مزود، وملاحَظ بتاريخ، وحكم خبير، ومجهول. القيم المجهولة تُستبعد من الدرجة.</desc>
+  <defs>
+    <linearGradient id="evidenceArBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#0e1c31"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="430" rx="28" fill="url(#evidenceArBg)"/>
+  <rect x="1136" y="48" width="4" height="34" rx="2" fill="#2dd4bf"/>
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="1112" y="74" fill="#f8fafc" font-size="28" font-weight="750">الأدلة تبقى مفصولة</text>
+    <text x="1112" y="100" fill="#8fa1bb" font-size="14">الحقائق المقاسة تتقدم على الرأي. البيانات الناقصة تبقى ناقصة، لا صفرًا.</text>
+  </g>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif">
+    <rect x="64" y="132" width="1072" height="42" rx="12" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.28"/>
+    <rect x="1132" y="132" width="4" height="42" rx="2" fill="#2dd4bf"/>
+    <text x="1112" y="159" fill="#5eead4" font-size="14" font-weight="750" direction="rtl" text-anchor="start">مقاس</text>
+    <text x="1030" y="159" fill="#dbe5f3" font-size="14" direction="rtl" text-anchor="start">قواعد المحرك الحتمية ودرجة SEARCH</text>
+    <text x="88" y="159" fill="#5eead4" font-size="12" text-anchor="start">تدخل الدرجة</text>
+
+    <rect x="64" y="186" width="1072" height="42" rx="12" fill="#60a5fa" fill-opacity="0.10" stroke="#60a5fa" stroke-opacity="0.24"/>
+    <rect x="1132" y="186" width="4" height="42" rx="2" fill="#60a5fa"/>
+    <text x="1112" y="213" fill="#93c5fd" font-size="14" font-weight="750" direction="rtl" text-anchor="start">مستورد</text>
+    <text x="1030" y="213" fill="#dbe5f3" font-size="14" direction="rtl" text-anchor="start">Search Console وBing وPostHog وDataForSEO وملفات الروابط</text>
+    <text x="88" y="213" fill="#93c5fd" font-size="12" text-anchor="start">يحتاج مصدرًا</text>
+
+    <rect x="64" y="240" width="1072" height="42" rx="12" fill="#a78bfa" fill-opacity="0.10" stroke="#a78bfa" stroke-opacity="0.24"/>
+    <rect x="1132" y="240" width="4" height="42" rx="2" fill="#a78bfa"/>
+    <text x="1112" y="267" fill="#c4b5fd" font-size="14" font-weight="750" direction="rtl" text-anchor="start">ملاحَظ</text>
+    <text x="1030" y="267" fill="#dbe5f3" font-size="14" direction="rtl" text-anchor="start">فحوص يدوية مؤرخة وعينات SERP وإجابات AI</text>
+    <text x="88" y="267" fill="#c4b5fd" font-size="12" text-anchor="start">يحتاج تاريخًا</text>
+
+    <rect x="64" y="294" width="1072" height="42" rx="12" fill="#fbbf24" fill-opacity="0.09" stroke="#fbbf24" stroke-opacity="0.22"/>
+    <rect x="1132" y="294" width="4" height="42" rx="2" fill="#fbbf24"/>
+    <text x="1112" y="321" fill="#fcd34d" font-size="14" font-weight="750" direction="rtl" text-anchor="start">خبير</text>
+    <text x="1030" y="321" fill="#dbe5f3" font-size="14" direction="rtl" text-anchor="start">الحكم والمراجعة والأولويات</text>
+    <text x="88" y="321" fill="#fcd34d" font-size="12" text-anchor="start">لا تغيّر الدرجة</text>
+
+    <rect x="64" y="348" width="1072" height="42" rx="12" fill="#94a3b8" fill-opacity="0.06" stroke="#94a3b8" stroke-opacity="0.18"/>
+    <rect x="1132" y="348" width="4" height="42" rx="2" fill="#94a3b8"/>
+    <text x="1112" y="375" fill="#cbd5e1" font-size="14" font-weight="750" direction="rtl" text-anchor="start">مجهول</text>
+    <text x="1030" y="375" fill="#b6c2d9" font-size="14" direction="rtl" text-anchor="start">لم يُقس، ولم يُستورد، ولم يُلاحظ</text>
+    <text x="88" y="375" fill="#94a3b8" font-size="12" text-anchor="start">مستبعد</text>
+  </g>
+
+  <text x="1136" y="418" fill="#70819a" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="12" direction="rtl" text-anchor="start">المحرك لا يقيس الروابط الخلفية أو حجم البحث أو الزيارات أو الإيرادات أو اقتباسات الذكاء الاصطناعي بنفسه.</text>
+</svg>

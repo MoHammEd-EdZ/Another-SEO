@@ -27,7 +27,7 @@ Page-scoped rules contribute their weight once through their pass rate across ap
 
 Some checks cannot be answered from public HTML. They return `unknown` by design rather than inventing data:
 
-| Rule | Requirement | Phase 1 behavior |
+| Rule | Requirement | Engine behavior |
 |---|---|---|
 | `EX-008` | PageSpeed/CrUX field data | `unknown` unless `--field-data` returns usable data |
 | `AU-007` | Backlink export or connector | Always `unknown`; no backlink index |

@@ -7,6 +7,8 @@ description: Use when the user asks for a full-site SEO audit, a measured baseli
 
 Produce a defensible site audit: measured facts first, expert judgment second, a small number of prioritized actions, and a 90-day handoff that someone can execute and verify.
 
+Related skills: `seo-drift` for comparison runs, `seo-flow` for execution, `seo-page` for single URLs, `seo-technical` for named infrastructure symptoms, and the specialist skills for schema, sitemaps, images, commerce, local, content and backlinks.
+
 ## 1. When to use
 
 Use this skill for a domain, subdomain, sitemap or multi-URL scope when the user needs a baseline, a diagnosis, a client deliverable or a prioritization decision.
@@ -45,7 +47,7 @@ aseo rules --pillar structure
 
 `aseo init` creates a local `.seo/` workspace with safe defaults. `aseo doctor` confirms Node, pack, skills, roles, agent detection and manifest state. Do not promise a measured score if `doctor` shows an unusable runtime.
 
-Network defaults are deliberately narrow: only the audited origin is contacted. `--check-external` checks outbound links, `--field-data` fetches PageSpeed/CrUX data, and both are opt-in and logged. Connectors are not part of a Phase 1 audit.
+Network defaults are deliberately narrow: only the audited origin is contacted. `--check-external` checks outbound links, `--field-data` fetches PageSpeed/CrUX data, and both are opt-in and logged. Provider connectors are separate skills and are not run by the audit engine.
 
 ## 4. Run the audit
 
@@ -155,7 +157,7 @@ This is a normal outcome, not a failure. Diagnose the cause from `summary.json` 
 | Coverage below 60% | `score.evidenceCoverage` | Enable approved field data, crawl more templates, fix fetch failures | The score is withheld to avoid a false conclusion |
 | No HTML fetched | `site.pagesAudited: 0` | Check URL, TLS, robots, WAF, JS rendering, network | This is a crawl failure, not an SEO score |
 | JS-only rendering | Findings marked unknown | Verify in a browser; note the rendering limit | Client-rendered content is not confirmed by the engine |
-| Authority absent | Pillar "Insufficient evidence" | Request a backlink export or connector in Phase 2 | Backlinks are not measured by this engine |
+| Authority absent | Pillar "Insufficient evidence" | Use `seo-backlinks` with a user-supplied export | Backlinks are not measured by this engine |
 
 Never fill a suppressed score with an estimate. Present the measured facts, the covered scope and the shortest path to a complete baseline. If only Authority is missing, state that the other pillars are usable but the overall score remains suppressed.
 

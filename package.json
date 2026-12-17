@@ -1,6 +1,6 @@
 {
   "name": "another-seo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open SEO, GEO and AEO operating system for coding agents",
   "type": "module",
   "bin": {
@@ -8,11 +8,17 @@
   },
   "files": [
     "dist",
+    "assets",
     "docs",
     "skills",
     "roles",
     "strategy",
     "schemas",
+    ".claude-plugin",
+    ".codex-plugin",
+    ".cursor-plugin",
+    ".plugin",
+    ".agents",
     "README.md",
     "README.ar.md",
     "CHANGELOG.md",
@@ -21,6 +27,11 @@
     "SECURITY.md",
     "LICENSE"
   ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsx src/cli.ts",
@@ -40,7 +51,8 @@
     "codex",
     "cursor",
     "technical-seo",
-    "ai-search"
+    "ai-search",
+    "pi-package"
   ],
   "author": "Another SEO contributors",
   "license": "MIT",

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="heroArTitle heroArDesc">
+  <title id="heroArTitle">Another SEO</title>
+  <desc id="heroArDesc">نظام تشغيل مفتوح للسيو وGEO وAEO: 30 مهارة قائمة على الأدلة، و15 أداة، و5 أدوار، و6 محاور.</desc>
+  <defs>
+    <linearGradient id="heroArBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#10233d"/>
+    </linearGradient>
+    <linearGradient id="heroArAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.52" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <pattern id="heroArGrid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <filter id="heroArGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#heroArBg)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#heroArGrid)"/>
+  <circle cx="1015" cy="42" r="190" fill="#2dd4bf" opacity="0.08" filter="url(#heroArGlow)"/>
+  <circle cx="1130" cy="360" r="170" fill="#8b5cf6" opacity="0.10" filter="url(#heroArGlow)"/>
+  <rect x="1136" y="58" width="88" height="4" rx="2" fill="url(#heroArAccent)"/>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="1136" y="102" fill="#5eead4" font-size="13" font-weight="700" letter-spacing="3.2">ANOTHER SEO / 0.2.0</text>
+    <text x="1136" y="164" fill="#f8fafc" font-size="46" font-weight="750" letter-spacing="-1">نظام تشغيل مفتوح</text>
+    <text x="1136" y="216" fill="#f8fafc" font-size="46" font-weight="750" letter-spacing="-1">للسيو <tspan fill="#5eead4">SEO</tspan> و<tspan fill="#7dd3fc">GEO</tspan> و<tspan fill="#c4b5fd">AEO</tspan></text>
+    <text x="1136" y="268" fill="#f8fafc" font-size="46" font-weight="750" letter-spacing="-1">لوكلاء البرمجة</text>
+    <text x="1136" y="306" fill="#b6c2d9" font-size="18">30 مهارة قائمة على الأدلة. 15 أداة. محرك تدقيق حتمي واحد.</text>
+    <text x="1136" y="336" fill="#7f8ea8" font-size="14">قِس أولًا. افصل الحكم عن القياس. لا تخترع البيانات الناقصة.</text>
+  </g>
+
+  <rect x="716" y="348" width="420" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.10"/>
+  <text x="1136" y="371" fill="#cbd5e1" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13" direction="rtl" text-anchor="start">رخصة MIT  ·  Node 20+  ·  قراءة فقط افتراضيًا</text>
+
+  <rect x="64" y="58" width="420" height="326" rx="24" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="64" y="58" width="420" height="5" rx="2.5" fill="url(#heroArAccent)" opacity="0.9"/>
+
+  <text x="448" y="106" fill="#94a3b8" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" direction="rtl" text-anchor="start">ما تأخذه معك</text>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="448" y="164" fill="#ffffff" font-size="44" font-weight="750">30</text>
+    <text x="448" y="190" fill="#9fb0c8" font-size="13">مهارة</text>
+  </g>
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="266" y="164" fill="#ffffff" font-size="44" font-weight="750">15</text>
+    <text x="266" y="190" fill="#9fb0c8" font-size="13">أداة مدعومة</text>
+  </g>
+
+  <line x1="84" y1="220" x2="464" y2="220" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="448" y="270" fill="#ffffff" font-size="44" font-weight="750">5</text>
+    <text x="448" y="296" fill="#9fb0c8" font-size="13">أدوار متخصصة</text>
+  </g>
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="266" y="270" fill="#ffffff" font-size="44" font-weight="750">6</text>
+    <text x="266" y="296" fill="#9fb0c8" font-size="13">محاور SEARCH</text>
+  </g>
+
+  <rect x="84" y="326" width="380" height="32" rx="16" fill="#2dd4bf" fill-opacity="0.10" stroke="#2dd4bf" stroke-opacity="0.22"/>
+  <text x="448" y="347" fill="#99f6e4" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="12" direction="rtl" text-anchor="start">4 أطر  ·  دليلان  ·  3 قوالب  ·  5 ملفات plugin</text>
+</svg>

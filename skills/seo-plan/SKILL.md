@@ -7,6 +7,8 @@ description: Use when the user asks for an SEO strategy, 90-day plan, roadmap, b
 
 Turn evidence into a sequenced program with owners, budgets, leading indicators and a review cadence. A plan is not a list of tactics. It is a set of choices about where to spend constrained capacity.
 
+Related skills: `seo-flow` for execution, `seo-drift` for baseline comparison, `seo-audit` for evidence, and the specialist skills for the workstreams a plan names.
+
 ## 1. Inputs
 
 | Input | Required | Default |
@@ -322,7 +324,7 @@ When the user writes Arabic, deliver the plan in Arabic.
 - Do not store client data or credentials in the plan.
 - Do not hide a dependency, compliance risk or capacity gap to make the plan look stronger.
 - Do not treat an assumption as a measurement; label it.
-- Do not claim a specialist skill, connector or dataset that Phase 1 does not include.
+- Do not claim a specialist skill or connector ran when it did not.
 - Keep the plan within the team's real capacity, or state the trade-off explicitly.
 
 ## 15. Output contract
@@ -351,6 +353,6 @@ The executive decision is three to five sentences: the constraint, the bet, the 
 | Page-level content or conversion work | `seo-page` |
 | Crawl, index, redirect or rendering fix | `seo-technical` |
 | AI access, citations or prompt panel | `seo-geo` |
-| Deep schema, local, e-commerce, backlinks or publishing | Phase 2 specialist; state the gap |
+| Deep schema, local, e-commerce, backlinks or publishing | `seo-schema`, `seo-local`, `seo-ecommerce`, `seo-backlinks`, `seo-publish` |
 
-Phase 1 planning is deliberately bounded. Do not promise a specialist deliverable that the installed pack cannot produce.
+Planning is bounded by installed capability and real capacity. Do not promise a specialist deliverable the pack cannot produce.

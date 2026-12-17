@@ -12,7 +12,7 @@ import { AGENTS, detectAgents, isAgentId, resolveAgentTarget } from "./installer
 import { installPack, uninstallPack } from "./installer/install";
 import type { AuditResult } from "./core/types";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const BUSINESS_MODELS: BusinessModel[] = [
   "saas",
   "local",

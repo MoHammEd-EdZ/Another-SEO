@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="agentsTitle agentsDesc">
+  <title id="agentsTitle">15 agent targets in three loading modes</title>
+  <desc id="agentsDesc">Three native subagent hosts, eleven prompt-mode hosts and one manual-import host, plus T3 Code through its providers. Pi and Hermes Agent join the verified targets.</desc>
+  <defs>
+    <linearGradient id="agentsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#0e1d33"/>
+    </linearGradient>
+    <linearGradient id="nativeFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="promptFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="manualFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#d8b4fe"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="28" fill="url(#agentsBg)"/>
+  <rect x="64" y="52" width="4" height="38" rx="2" fill="#60a5fa"/>
+  <text x="84" y="80" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="750">15 agent targets, three loading modes</text>
+  <text x="84" y="108" fill="#8fa1bb" font-family="Segoe UI, Arial, sans-serif" font-size="15">Same pack. The host decides whether a role gets its own context or runs as a prompt.</text>
+
+  <rect x="64" y="148" width="240" height="38" rx="19" fill="url(#nativeFill)"/>
+  <rect x="312" y="148" width="740" height="38" rx="10" fill="url(#promptFill)"/>
+  <rect x="1060" y="148" width="76" height="38" rx="19" fill="url(#manualFill)"/>
+
+  <text x="94" y="173" fill="#062d2b" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="750">3 native</text>
+  <text x="330" y="173" fill="#082f49" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="750">11 prompt mode</text>
+  <text x="1098" y="173" fill="#2e1065" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="750" text-anchor="middle">1</text>
+
+  <rect x="64" y="228" width="330" height="176" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+  <rect x="418" y="228" width="384" height="176" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+  <rect x="826" y="228" width="310" height="176" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <text x="92" y="272" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="750">3</text>
+  <text x="122" y="270" fill="#dbe5f3" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Native subagents</text>
+  <text x="92" y="306" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Claude Code</text>
+  <text x="92" y="332" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">GitHub Copilot</text>
+  <text x="92" y="358" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">OpenCode</text>
+  <text x="92" y="386" fill="#70819a" font-family="Segoe UI, Arial, sans-serif" font-size="11">roles can run with their own context</text>
+
+  <text x="446" y="268" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="750">11</text>
+  <text x="486" y="266" fill="#dbe5f3" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Prompt mode</text>
+  <text x="446" y="302" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Cursor  ·  Codex CLI  ·  DeepSeek Harness</text>
+  <text x="446" y="326" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Agent Harness  ·  Pi  ·  Hermes Agent</text>
+  <text x="446" y="350" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Gemini CLI  ·  Kiro CLI  ·  Antigravity 2.0</text>
+  <text x="446" y="374" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Antigravity CLI  ·  AdaL</text>
+  <text x="446" y="396" fill="#70819a" font-family="Segoe UI, Arial, sans-serif" font-size="11">sequential role prompts; no parallel claim</text>
+
+  <text x="854" y="272" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="750">1</text>
+  <text x="884" y="270" fill="#dbe5f3" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Manual import</text>
+  <text x="854" y="306" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Claude Desktop</text>
+  <text x="854" y="332" fill="#70819a" font-family="Segoe UI, Arial, sans-serif" font-size="11">installer writes a bundle</text>
+  <text x="854" y="352" fill="#70819a" font-family="Segoe UI, Arial, sans-serif" font-size="11">you import it in the app</text>
+
+  <rect x="64" y="438" width="1072" height="48" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="84" y="466" fill="#8fa1bb" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">15 TARGETS + T3 CODE</text>
+  <text x="286" y="466" fill="#dbe5f3" font-family="Segoe UI, Arial, sans-serif" font-size="13">Pi and Hermes Agent added. T3 Code connects through Claude Code, Codex, OpenCode or Pi.</text>
+
+  <text x="64" y="516" fill="#70819a" font-family="Segoe UI, Arial, sans-serif" font-size="12">Claude Desktop is a manual import; Pi and Hermes Agent need project trust.</text>
+  <text x="1136" y="516" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="end">Another SEO 0.2.0</text>
+</svg>

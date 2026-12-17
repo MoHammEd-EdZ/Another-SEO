@@ -7,6 +7,8 @@ description: Use when the user asks to review, audit or improve one URL such as 
 
 Assess one URL against its job: the query and intent it should satisfy, the evidence it presents, the action it enables, and its readiness to be quoted by AI systems. Page health is page-scoped. A single URL never produces a site score.
 
+Related skills: `seo-schema` for the entity graph, `seo-images` for visual assets, `seo-content` and `seo-content-brief` for editorial work, `seo-sxo` for SERP presentation, and `seo-audit` for the site around the page.
+
 ## 1. Scope and inputs
 
 | Input | Why it matters | Default |
@@ -132,7 +134,7 @@ Rules:
 - Markup must describe content a user can see. Hidden or contradictory markup is a defect.
 - Ratings and reviews must be genuine and verifiable. Never mark up invented reviews.
 - Rich-result eligibility is controlled by the search engine and changes over time. Never promise a rich result.
-- Deep schema generation and site-wide schema architecture are Phase 2 work; here, fix the page and note the broader gap.
+- Deep schema generation and site-wide schema architecture belong to `seo-schema`; fix the page here and hand off the broader graph.
 
 ## 7. Internal links and discovery
 
@@ -238,7 +240,7 @@ Priority rules:
 | The same defect appears on many templates | `seo-audit` |
 | AI crawler access, citations or prompt panels | `seo-geo` |
 | The page needs a quarter-level program, budget or owners | `seo-plan` |
-| Deep schema, local, e-commerce or content-brief work | Phase 2 specialist; state the gap |
+| Deep schema, local, e-commerce or content-brief work | `seo-schema`, `seo-local`, `seo-ecommerce`, `seo-content-brief` |
 
 ## 13. Manual mode
 

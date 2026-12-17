@@ -32,7 +32,7 @@ Use it when the question is no longer "what is broken?" but "what should we do, 
 1. **Establish the baseline.** Run `aseo audit <url> --model <saas|local>` or `aseo crawl <url>`. Read `summary.json` before reading findings. Record the score state, evidence coverage, confidence, pages audited and limitations.
 2. **Diagnose with SEARCH.** Use `frameworks/search.md` to read the six pillars, distinguish insufficient evidence from a low score, and identify the binding constraint.
 3. **Check the AI surfaces.** Use `frameworks/cite.md` for citation access and extractability, and `frameworks/act.md` for agent task completion. These are opportunities and risks, not separate scores.
-4. **Choose a playbook.** Use `playbooks/saas.md` or `playbooks/local.md` to map demand, page types, proof and measurement to the business model. Phase 1 covers SaaS and Local only. For other models, use the default SEARCH weights and adapt the closest playbook explicitly.
+4. **Choose a playbook.** Use `playbooks/saas.md` or `playbooks/local.md` to map demand, page types, proof and measurement to the business model. The installed playbooks cover SaaS and Local only. For other models, use the default SEARCH weights and adapt the closest playbook explicitly.
 5. **Run the operating loop.** Use `frameworks/flow.md` to name one constraint, select compounding work, assign owners and set the watch cadence.
 6. **Write the plan.** Use `templates/90-day-plan.md`. A plan without owners, milestones and dependencies is not a plan.
 7. **Instrument it.** Use `templates/measurement-plan.md` before launch, not after.
@@ -90,9 +90,9 @@ FLOW    execution layer    ->  what to do, in what order, with whom, watched how
 
 SEARCH does not replace CITE or ACT. CITE and ACT expose risks that the six pillars only partially capture. FLOW does not replace a playbook. The playbook supplies the business model; FLOW supplies the operating discipline.
 
-## Phase 1 scope
+## Current release scope
 
-Phase 1 includes the four frameworks, the SaaS and Local playbooks, and the three templates in this folder. Later phases extend the playbook library to e-commerce, marketplaces, publishers, agencies and regulated businesses. Until then, do not pretend a missing playbook exists: use the closest one and state the adaptation.
+The current release includes the four frameworks, the SaaS and Local playbooks, and the three templates in this folder, alongside the 30-skill catalogue. Later phases extend the playbook library to e-commerce, marketplaces, publishers, agencies and regulated businesses. Until then, do not pretend a missing playbook exists: use the closest one and state the adaptation.
 
 ## Maintenance
 

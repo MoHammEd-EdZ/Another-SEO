@@ -9,6 +9,8 @@ GEO makes a site fetchable, extractable, trustworthy and measurable enough to be
 
 This skill assesses **citation readiness** and, when a panel is run, reports **observed citations**. It never turns an absence of citations into a fabricated loss.
 
+Related skills: `seo-agentic` for task completion, `seo-content` for information gain, `seo-schema` for entity proof, and `seo-technical` for crawler access.
+
 ## 1. Scope and inputs
 
 | Input | Why it matters | Default |
@@ -301,7 +303,7 @@ Actions: 30 days to unblock crawlers, fix rendering, publish llms.txt and markdo
 - No mass AI publishing without human review, original value and a quality gate.
 - No scraping at scale or bypassing access controls to collect answers.
 - Writes to robots.txt, llms.txt, markdown routes or CDN rules require approval, a dry run and a rollback note.
-- Full agent-readiness testing (ACT: access, clarity, task completion) is Phase 2 work; cover only GEO-relevant access and structure here.
+- Full agent-readiness testing (ACT: access, clarity, task completion) belongs to `seo-agentic`; cover only GEO-relevant access and structure here.
 
 ## 13. Completion checklist
 

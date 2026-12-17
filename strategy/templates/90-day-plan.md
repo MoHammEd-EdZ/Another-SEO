@@ -44,7 +44,7 @@ Write no more than five sentences:
 Limitations to carry into every review:
 
 - The measured score is rule-based and not a ranking, traffic or revenue forecast.
-- Backlinks and AI citations are not measured by the engine in Phase 1.
+- Backlinks and AI citations are not measured by the engine in this release.
 - A different page cap or opt-in set is a different measurement.
 
 ## 4. Diagnosis by pillar

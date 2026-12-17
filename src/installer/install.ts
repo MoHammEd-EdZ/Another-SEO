@@ -1,11 +1,13 @@
 import { createHash } from "node:crypto";
 import {
   cp,
+  copyFile,
   mkdir,
   readFile,
   readdir,
   rename,
   rm,
+  rmdir,
   stat,
   writeFile,
 } from "node:fs/promises";
@@ -67,6 +69,15 @@ interface Manifest {
 const STATE_DIR = ".another-seo";
 const PACK_MARKER = ".aseo-owned";
 const ROOT_MARKER = ".aseo-root";
+const PACK_EXCLUDES = new Set([
+  ".git",
+  ".another-seo",
+  ".seo",
+  "node_modules",
+  "dist",
+  "coverage",
+  "test",
+]);
 
 export async function installPack(
   options: InstallOptions,
@@ -129,7 +140,7 @@ export async function installPack(
       await rm(packTarget, { recursive: true, force: true });
     }
   }
-  await copyDir(options.packRoot, packTarget);
+  await copyPack(options.packRoot, packTarget);
   await writeFile(path.join(packTarget, PACK_MARKER), "another-seo pack\n", "utf8");
   installed.push(packTarget);
 
@@ -257,9 +268,15 @@ export async function uninstallPack(
 
   const removed: string[] = [];
   const allowedRoots = [target.skillsDir, target.rolesDir];
+  const sharedPaths = new Set(
+    manifest.agents
+      .filter((agent) => agent !== entry)
+      .flatMap((agent) => agent.files.map((file) => path.resolve(file.path))),
+  );
   const directories = new Set<string>();
   for (const file of entry.files) {
     if (!isWithinAny(file.path, allowedRoots)) continue;
+    if (sharedPaths.has(path.resolve(file.path))) continue;
     if (await exists(file.path)) {
       await rm(file.path, { force: true });
       removed.push(file.path);
@@ -410,6 +427,34 @@ async function copyDir(source: string, target: string): Promise<void> {
   await cp(source, target, { recursive: true, force: true });
 }
 
+async function copyPack(source: string, target: string): Promise<void> {
+  const sourceRoot = path.resolve(source);
+  const targetRoot = path.resolve(target);
+  await mkdir(targetRoot, { recursive: true });
+  await copyEntries(sourceRoot, targetRoot);
+
+  async function copyEntries(fromDir: string, toDir: string): Promise<void> {
+    const entries = await readdir(fromDir, { withFileTypes: true });
+    for (const entry of entries) {
+      const from = path.join(fromDir, entry.name);
+      const to = path.join(toDir, entry.name);
+      if (entry.isDirectory()) {
+        if (PACK_EXCLUDES.has(entry.name)) continue;
+        const resolved = path.resolve(from);
+        if (resolved === targetRoot || resolved.startsWith(`${targetRoot}${path.sep}`)) {
+          continue;
+        }
+        await mkdir(to, { recursive: true });
+        await copyEntries(from, to);
+      } else if (entry.isFile()) {
+        await copyFile(from, to);
+      } else if (entry.isSymbolicLink()) {
+        await cp(from, to, { force: true });
+      }
+    }
+  }
+}
+
 async function listFiles(root: string): Promise<string[]> {
   const result: string[] = [];
   async function walk(current: string): Promise<void> {
@@ -446,20 +491,12 @@ async function hashFiles(files: string[]): Promise<ManifestFile[]> {
 }
 
 async function pruneEmpty(dir: string): Promise<void> {
-  const root = path.resolve(dir);
-  let current = root;
-  for (;;) {
-    try {
-      const entries = await readdir(current);
-      if (entries.length > 0) return;
-      await rm(current, { recursive: false, force: true });
-    } catch {
-      return;
-    }
-    const parent = path.dirname(current);
-    if (parent === current || !current.startsWith(root)) return;
-    current = parent;
-    if (current === path.dirname(root)) return;
+  try {
+    const entries = await readdir(dir);
+    if (entries.length > 0) return;
+    await rmdir(dir);
+  } catch {
+    // A missing or non-empty directory is left alone.
   }
 }
 

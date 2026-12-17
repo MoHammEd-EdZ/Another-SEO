@@ -164,7 +164,7 @@ CITE is the GEO lens used by `seo-geo` and the Horizon pillar:
 | **T - Trust and entity proof** | Can the system verify who is responsible and why they are credible? | organization and author schema, about, contact, citations, dates, reviews |
 | **E - Evidence and measurement** | Is citation presence measured with a defensible method? | dated prompt panel, locale, model, n, competitor comparison, uncertainty |
 
-CITE is not a score in Phase 1. It produces findings and observations. AI citation panels are samples, not rankings.
+CITE is not a score in the current engine. It produces findings and observations. AI citation panels are samples, not rankings.
 
 ## 10. ACT: agent readiness
 
@@ -209,7 +209,7 @@ Additional limits:
 - The score is a rule-based baseline, not a forecast.
 - A single page never produces a site score.
 - Field data depends on an external service and may be unavailable.
-- Phase 1 engine strings are English with stable translation keys.
+- Engine strings are English with stable translation keys.
 
 ## 13. Reproducing a result
 

@@ -106,7 +106,9 @@ aseo install --agent opencode --scope project --json
 | `--dry-run` | off | Print planned writes without changing the filesystem. |
 | `--json` | off | Print JSON results. |
 
-Agent IDs: `claude-code`, `cursor`, `gemini-cli`, `codex`, `antigravity2.0`, `antigravity-cli`, `github-copilot`, `kiro-cli`, `opencode`, `adal`.
+Agent IDs: `claude-code`, `claude-desktop`, `cursor`, `codex`, `deepseek-harness`, `agent-harness`, `gemini-cli`, `antigravity2.0`, `antigravity-cli`, `github-copilot`, `kiro-cli`, `opencode`, `adal`.
+
+`claude-desktop` writes a manual import bundle under `.another-seo/exports/claude-desktop/`; it is not a native project auto-discovery target. All other IDs write to the native skills directory printed by `aseo agents`.
 
 Exit code 2 for an unknown agent, invalid scope, missing `--agent`, or no detected agents when `--agent all` is used with nothing detected.
 
@@ -230,7 +232,7 @@ Check `summary.json` and the exit code separately. A zero-page result is a crawl
 |---|---|
 | `ASEO_PACK_ROOT` | Overrides pack resolution for installer and doctor commands. |
 
-No credentials are read by Phase 1 commands. Connectors are not enabled.
+No provider credentials are read by the core CLI. Connector skills operate in readiness, import or manual mode; no live provider connector is enabled in this release.
 
 ## Examples
 

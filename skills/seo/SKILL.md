@@ -1,26 +1,70 @@
 ---
 name: seo
-description: Use when the user asks for SEO, GEO or AEO help, when a request spans audits, single pages, technical issues, AI search or planning, or when another skill needs one entry point to classify the work, verify capabilities and route it safely.
+description: Use when the user asks for SEO, GEO, AEO or agent-readiness help, when a request spans audits, pages, technical issues, content, commerce, local, data, AI search, publishing or planning, or when another skill needs one entry point to classify work, verify capabilities and route it safely.
 ---
 
 # Another SEO: router and operating contract
 
-`seo` is the entry point for the Another SEO pack. It does not replace specialist work. It classifies the request, collects the minimum facts, chooses engine or manual mode, routes to one primary Phase 1 skill, defines the deliverable, and checks the result before handoff.
+`seo` is the entry point for the Another SEO pack. It does not replace specialist work. It classifies the request, collects the minimum facts, chooses engine or manual mode, routes to one primary skill, defines the deliverable and checks the result before handoff.
 
-## 1. Phase 1 scope
+## 1. Skill catalogue
 
-Phase 1 ships exactly six skills. Do not imply that any other skill, connector or role is installed.
+The pack ships 30 skills. Do not claim a capability outside this catalogue or a connector the CLI does not support.
 
-| Skill | Job | Primary output | Not for |
-|---|---|---|---|
-| `seo` | Classify, route, set the contract, synthesize | Routed brief and final quality check | Deep analysis |
-| `seo-audit` | Full-site measured audit and triage | SEARCH audit, findings, 90-day handoff | One-page editorial review |
-| `seo-page` | Single-URL review | Page health assessment and fixes | Site-wide score |
-| `seo-technical` | Crawl, index, render and architecture diagnosis | Diagnosis, fix, verification | Content strategy |
-| `seo-geo` | AI search visibility and citation readiness | CITE assessment and prompt panel | Rank guarantees |
-| `seo-plan` | Strategy, budget, KPIs and execution | FLOW plan and operating cadence | Measurement itself |
+### Core and operations
 
-Phase 2 adds specialist coverage for structured data, local, e-commerce, backlinks, content briefs, international, drift and publishing. Until then, handle those topics only at the depth these six skills support and state the gap explicitly.
+| Skill | Job | Primary output |
+|---|---|---|
+| `seo` | Classify, route, set the contract, synthesize | Routed brief and final quality check |
+| `seo-audit` | Full-site measured audit and triage | SEARCH audit, findings, roadmap handoff |
+| `seo-page` | Single-URL review | Page health assessment and fixes |
+| `seo-plan` | Strategy, budget, KPIs and ownership | FLOW plan and operating cadence |
+| `seo-flow` | Execution, prioritisation, WIP and cadence | Sequenced workstreams and decision log |
+| `seo-drift` | Baseline comparison and change monitoring | Drift report and triage |
+| `seo-publish` | Release safety and post-deploy verification | Approved release record and rollback |
+
+### Technical
+
+| Skill | Job | Primary output |
+|---|---|---|
+| `seo-technical` | Crawl, index, render and architecture diagnosis | Diagnosis, safe change, verification |
+| `seo-google` | Search Console, indexing and Google policy | Indexing and query findings with provenance |
+| `seo-bing` | Bing Webmaster, IndexNow and Microsoft surfaces | Bing findings and safe submissions |
+| `seo-sitemap` | XML sitemap design, validation and submission | Eligible sitemap architecture |
+| `seo-hreflang` | International architecture and hreflang | Validated locale clusters |
+| `seo-schema` | JSON-LD design and validation | Truthful entity graph |
+| `seo-images` | Image discovery, accessibility and delivery | Image SEO and performance plan |
+| `seo-image-gen` | Original image generation for content | Planned, disclosed, optimized assets |
+| `seo-backlinks` | Link profile, gaps and digital PR | Provenance-labelled link analysis |
+
+### Content and search experience
+
+| Skill | Job | Primary output |
+|---|---|---|
+| `seo-content` | Content planning, writing, refresh and pruning | Editorial decision and production plan |
+| `seo-content-brief` | Briefs with evidence and acceptance criteria | Writer-ready brief |
+| `seo-cluster` | Topic clusters and internal architecture | Query map and link plan |
+| `seo-sxo` | SERP presentation and click-to-content experience | Snippet, intent and CTR diagnosis |
+| `seo-competitor-pages` | Honest comparison and alternatives pages | Evidence-backed comparison plan |
+| `seo-programmatic` | Data-driven pages with quality gates | Eligible page system and kill switch |
+
+### Commerce, local and maps
+
+| Skill | Job | Primary output |
+|---|---|---|
+| `seo-ecommerce` | Category, product, facet and feed SEO | Store architecture and revenue linkage |
+| `seo-shopify` | Shopify theme, app, URL and market SEO | Store-specific fixes and verification |
+| `seo-local` | Profiles, NAP, reviews and location pages | Local diagnosis and governance |
+| `seo-maps` | Map-platform accuracy and visibility | Verified listings and change log |
+
+### Data, GEO and agent readiness
+
+| Skill | Job | Primary output |
+|---|---|---|
+| `seo-geo` | AI search visibility and citation readiness | CITE assessment and prompt panel |
+| `seo-agentic` | Agent access, contracts and task completion | ACT assessment and safe test results |
+| `seo-posthog` | Product analytics, funnels and experiments | Event taxonomy and decision-grade readout |
+| `seo-dataforseo` | Paid data provider use with budget controls | Labelled, reconciled data |
 
 ## 2. Operating contract
 
@@ -38,37 +82,59 @@ Every response produced through this pack must make the following visible:
 | Fact | Rule |
 |---|---|
 | CLI | `aseo`, package `another-seo`, Node >= 20 |
-| Commands | `audit`, `crawl`, `page`, `rules`, `install`, `doctor`, `init` |
+| Commands | `audit`, `crawl`, `page`, `rules`, `install`, `uninstall`, `doctor`, `agents`, `init`, `version` |
 | Reports | `report.html`, `report.md`, `findings.json`, `summary.json` |
 | Score | Deterministic engine rules only; expert findings never alter it |
 | Unknown | Excluded from scoring, never converted to a failure |
 | Network | Audited origin only by default; external checks, field data and connectors are opt-in and logged |
 | Writes | Publishing, IndexNow and CMS changes require explicit approval, a dry run and a rollback note |
 | Data | No backlink index, no Maps scraping, no purchased links, no fake reviews, no invented metrics |
-| Claims | No guarantee of rankings, traffic, revenue or AI citations |
+| Claims | No guarantee of rankings, traffic, revenue, rich results or AI citations |
 
-## 4. Step 1 - classify the request
+## 4. Step 1 - route by object and question
 
-Read the request for the object of work and the decision the user needs. Route by object first, then by question.
-
-| User signal | Primary skill | Typical deliverable |
+| User signal | Primary skill | Follow-on |
 |---|---|---|
-| "Audit my site", "how is my SEO", "we need a baseline" | `seo-audit` | Measured site audit, coverage statement, prioritized plan |
-| "Review this page", "why is this landing page not converting" | `seo-page` | Page-level assessment and fix list |
-| "Not indexed", "wrong page ranks", "redirect loop", "canonical", "robots", "sitemap", "hreflang", "JavaScript content" | `seo-technical` | Diagnosis, safe change, verification |
-| "ChatGPT does not mention us", "AI Overviews", "GEO", "AEO", "llms.txt", "AI crawlers" | `seo-geo` | CITE assessment, access fixes, prompt-panel design |
-| "90-day plan", "strategy", "budget", "KPI", "who owns what", "roadmap" | `seo-plan` | FLOW plan with owners, budget and cadence |
-| "What should I do next?" with no baseline | `seo-audit` first, then `seo-plan` | Baseline before roadmap |
-| "Install", "doctor", "which agents are supported" | Handle setup directly, then route | Working pack and a routed brief |
+| "Audit my site", "baseline", "how is my SEO" | `seo-audit` | `seo-drift`, `seo-flow` |
+| "Review this page", "why no conversions" | `seo-page` | `seo-sxo`, `seo-content` |
+| "Not indexed", "canonical", "robots", "redirect", "JavaScript" | `seo-technical` | `seo-google`, `seo-bing` |
+| "Search Console", "URL Inspection", "manual action" | `seo-google` | `seo-technical` |
+| "Bing", "IndexNow", "Copilot visibility" | `seo-bing` | `seo-geo` |
+| "Sitemap missing or wrong" | `seo-sitemap` | `seo-technical` |
+| "Multiple languages or countries" | `seo-hreflang` | `seo-technical` |
+| "Schema", "rich results", "structured data" | `seo-schema` | `seo-page` |
+| "Image search", "alt text", "image speed" | `seo-images` | `seo-image-gen` |
+| "Create images for this page" | `seo-image-gen` | `seo-images`, `seo-publish` |
+| "Backlinks", "link gap", "digital PR" | `seo-backlinks` | `seo-content` |
+| "Write or refresh content" | `seo-content` | `seo-content-brief` |
+| "Give the writer a brief" | `seo-content-brief` | `seo-content` |
+| "Topic cluster", "internal links", "cannibalisation" | `seo-cluster` | `seo-content` |
+| "High impressions, low clicks", "titles", "snippets" | `seo-sxo` | `seo-page` |
+| "Comparison page", "alternatives", "versus" | `seo-competitor-pages` | `seo-content` |
+| "Thousands of pages", "locations", "integrations" | `seo-programmatic` | `seo-sitemap` |
+| "Store", "products", "categories", "facets" | `seo-ecommerce` | `seo-schema` |
+| "Shopify" | `seo-shopify` | `seo-ecommerce` |
+| "Local", "calls", "bookings", "Google Business Profile" | `seo-local` | `seo-maps` |
+| "Maps", "pin", "directions", "listings" | `seo-maps` | `seo-local` |
+| "AI Overviews", "ChatGPT", "GEO", "llms.txt" | `seo-geo` | `seo-agentic` |
+| "Agents", "MCP", "OpenAPI", "task completion" | `seo-agentic` | `seo-technical` |
+| "Analytics", "funnel", "PostHog", "experiment" | `seo-posthog` | `seo-drift` |
+| "DataForSEO", "keyword or SERP data" | `seo-dataforseo` | `seo-backlinks` |
+| "What changed?", "compare runs", "baseline" | `seo-drift` | `seo-audit` |
+| "Publish", "IndexNow", "go live" | `seo-publish` | `seo-google`, `seo-bing` |
+| "90-day plan", "budget", "KPI", "who owns what" | `seo-plan` | `seo-flow` |
+| "We have a plan, it is not moving" | `seo-flow` | `seo-plan` |
+| "Install", "doctor", "supported agents" | Handle setup directly | Then route |
 
 Decision rules:
 
-- **One URL with a page-level question** goes to `seo-page`. Do not run a site score for a page.
+- **One URL with a page-level question** goes to `seo-page`. Never produce a site score for a page.
 - **A domain, sitemap or multiple URLs** goes to `seo-audit`.
-- **A named technical symptom** goes to `seo-technical` even if the user says "audit". Scope the diagnosis; do not turn it into a full audit unless the user agrees.
-- **AI-answer visibility** goes to `seo-geo`. An ordinary technical audit does not answer citation questions.
-- **Strategy without evidence** starts with `seo-audit` or a measurement sprint in `seo-plan`. Never build a 90-day plan on invented baselines.
-- **Mixed request** uses one primary skill and names the follow-on. Sequence matters: measure, diagnose, plan, then execute.
+- **A named technical symptom** goes to the matching technical skill. Do not inflate it into a full audit without agreement.
+- **A provider question** goes to that provider skill; it does not become a generic audit.
+- **Strategy without evidence** starts with measurement. Never build a 90-day plan on invented baselines.
+- **Execution stalled** goes to `seo-flow`, not another strategy document.
+- **Mixed request** uses one primary skill and names the follow-on. Sequence matters: measure, diagnose, plan, execute, publish, monitor.
 
 ## 5. Step 2 - collect the minimum inputs
 
@@ -77,20 +143,17 @@ Ask only for what blocks a correct answer. Ask at most three questions in one tu
 | Input | Why it matters | Default if absent | Blocking |
 |---|---|---|---|
 | URL or domain | Defines scope and crawl origin | None | Yes |
-| Business model | Sets pillar weights and page-type expectations | `default` | No |
+| Business model | Sets pillar weights and page expectations | `default` | No |
 | Primary goal | Separates traffic, leads, revenue and visibility | Diagnose first | No |
-| Market and language | Affects SERP, hreflang and report language | User's language, `en` report tag | No |
-| Page cap or URL list | Controls coverage and runtime | 50 for audit, 500 for crawl | No |
-| Access constraints | Staging, login, paywall, robots restrictions | Public pages only | No |
+| Market and language | Affects SERP, hreflang and report language | User's language | No |
+| Page cap or URL list | Controls coverage and runtime | 50 audit, 500 crawl | No |
+| Access and constraints | Staging, login, paywall, robots | Public pages only | No |
+| Provider or export access | Enables Google, Bing, PostHog, backlink or paid data | Mark unknown | No |
 | Time horizon | Shapes plan depth | 90 days | No |
 
 Business models accepted by the CLI: `saas`, `local`, `ecommerce`, `publisher`, `agency`, `marketplace`, `default`.
 
-If the user cannot supply a model, choose `default` and say so. Never stall a useful diagnosis for a label that only changes weighting.
-
-## 6. Step 3 - choose engine or manual mode
-
-Run setup checks before promising measured output:
+## 6. Step 3 - choose engine, manual or imported mode
 
 ```bash
 aseo doctor
@@ -99,23 +162,23 @@ aseo doctor
 | Condition | Mode | What to tell the user |
 |---|---|---|
 | Node >= 20, shell, pack available | Engine | Measured rules and reports are available |
-| CLI available through the pack but Node is old | Manual | Engine unavailable; score is null; findings are manual |
-| No shell or no Node | Manual | Use web/file tools; mark `engine: unavailable`, `score: null`, `source: manual` |
-| Network blocked | Manual or static-only | Crawl checks unresolved and marked unknown |
-| Private staging site | Engine with `--allow-private` | Local development only; never scan arbitrary internal networks |
+| CLI available but Node is old | Manual | Engine unavailable; score is null; findings are manual |
+| No shell or no Node | Manual | Use web/file tools; mark evidence classes |
+| Network blocked | Manual or static-only | Crawl checks marked unknown |
+| Private staging site | Engine with `--allow-private` | Local development only |
+| Search Console, Bing, PostHog, backlinks or DataForSEO data | Imported | Source, period and limits stated |
+| Paid provider needed | Imported with approval | Budget, credentials and provenance defined |
 
-Engine mode is required for a measured SEARCH score. If the engine cannot run, do not simulate its output. Manual findings are legitimate, but they are a different evidence class.
+Engine mode is required for a measured SEARCH score. Manual and imported evidence are legitimate but are different classes. Never simulate the engine.
 
 ## 7. Step 4 - route with an explicit brief
 
-Before handing off, write a compact brief using this template:
-
 ```text
 Goal:
-Object: site | page | issue | plan
+Object: site | page | template | content | data | plan | release
 Primary skill:
 Secondary skill (later):
-Mode: engine | manual
+Mode: engine | manual | imported
 Inputs known:
 Inputs missing:
 Constraints:
@@ -125,18 +188,17 @@ Acceptance check:
 
 Handoff rules:
 
-- Route to one skill at a time. Parallel specialist work is not available in Phase 1.
+- Route to one primary skill at a time.
 - Pass evidence, not conclusions. The receiving skill must be able to re-check the facts.
-- Do not pre-write the specialist's findings in the routing brief.
-- If the user changes the object mid-task, re-route rather than stretching the current skill.
+- Do not pre-write the specialist's findings.
+- If the object changes mid-task, re-route rather than stretching the current skill.
+- When several specialists are genuinely independent, say so and sequence them; do not claim parallel work that did not happen.
 
 ## 8. Step 5 - define the deliverable
 
-Every delivered answer uses this contract, adapted to size:
-
 ```markdown
 ## Scope and mode
-## What was measured
+## What was measured or imported
 ## What was assessed (expert, not scored)
 ## Top findings
 ## Recommended actions
@@ -146,90 +208,97 @@ Every delivered answer uses this contract, adapted to size:
 
 Quality bar:
 
-- Every finding names a URL, response, selector, file or export.
+- Every finding names a URL, response, selector, file, export or observation.
 - Every fix states what to change and how to verify it.
 - Every priority uses impact, effort and confidence.
 - Every estimate is labelled as an estimate.
 - Every missing dataset is named once, not repeated as filler.
+- Every provider number carries a source and date.
 
 ## 9. Synthesis rules
 
-When several skills contribute, synthesize in this order:
-
-1. **Facts first.** Measured engine findings outrank expert opinion for factual questions about crawl, index and on-page state.
-2. **Do not average evidence classes.** Keep measured findings and expert findings in separate sections.
-3. **Resolve conflicts openly.** If an expert judgment contradicts a measured rule, show both and explain why the rule may be incomplete. Never silently override the engine.
+1. **Facts first.** Measured engine findings outrank opinion for crawl, index and on-page state.
+2. **Do not average evidence classes.** Keep measured, imported, observed and expert findings separate.
+3. **Resolve conflicts openly.** If an expert judgment contradicts a measured rule, show both and explain why the rule may be incomplete.
 4. **Deduplicate by root cause.** Five missing titles are one template defect, not five initiatives.
-5. **Rank by leverage.** Prefer fixes that unblock other work, affect many URLs, or carry compliance risk.
-6. **State uncertainty.** Low-confidence findings stay low-confidence in the summary.
+5. **Rank by leverage.** Prefer fixes that unblock other work, affect many URLs or carry compliance risk.
+6. **State uncertainty.** Low-confidence findings stay low-confidence.
+7. **Protect the constraint.** Do not start growth work while a P0 indexation or conversion defect is open.
 
 ## 10. Ambiguity handling
 
 | Ambiguous request | Resolution |
 |---|---|
-| "Do SEO for my site" | Ask for the URL and the decision to support; default to `seo-audit` |
-| "Why is traffic down?" | `seo-audit` first; if analytics are supplied, treat them as imported evidence |
-| "Fix my rankings" | Explain that rankings cannot be guaranteed; offer audit plus plan |
-| "Audit this competitor" | Public pages only; same evidence rules; no private data or login bypass |
+| "Do SEO for my site" | Ask for URL and decision; default to `seo-audit` |
+| "Why is traffic down?" | `seo-audit`, then imported analytics or `seo-drift`; no guessing |
+| "Fix my rankings" | Explain no guarantee; offer audit, evidence and plan |
+| "Audit this competitor" | Public pages only; same evidence rules; no private data |
 | "Audit all my domains" | One run per origin; never merge scores across domains |
-| "Review this page and the whole site" | `seo-page` first if the page is the decision; otherwise `seo-audit` with the page as a case study |
-| "Use my Search Console export" | Accept as imported evidence with provenance; do not call it engine-measured |
-| "Make us appear in ChatGPT" | `seo-geo`; explain access, evidence and measurement, with no guarantee |
-| "Publish these changes" | Stop; require explicit approval, a dry run and a rollback note |
-| "Use private blog networks" | Refuse the tactic; offer a durable authority alternative |
-| A 10,000-URL site | Use `aseo crawl` with a cap, document the sample and segment by template |
-| User writes Arabic | Respond in Arabic; keep rule IDs and measured values unchanged |
+| "Use my Search Console export" | `seo-google`; imported evidence with period and limits |
+| "Make us appear in ChatGPT" | `seo-geo`; access, evidence and measurement, no guarantee |
+| "Build 10,000 pages" | `seo-programmatic`; viability test and quality gates first |
+| "Create fake reviews or links" | Refuse; offer proof and digital PR alternatives |
+| "Publish these changes" | `seo-publish`; approval, dry run and rollback required |
+| "Compare these two audit runs" | `seo-drift`; verify comparability first |
+| A 10,000-URL site | `aseo crawl` with a cap; document the sample and segment by template |
+| User writes Arabic | Respond in Arabic; keep rule IDs, commands and measured values unchanged |
 
 ## 11. Safety gates
 
-Stop and ask before any of the following:
+Stop and ask before:
 
-- Writing to a CMS, repository, DNS, robots.txt, sitemap or IndexNow endpoint.
-- Sending data to a third-party connector or paid API.
-- Running `--check-external` or `--field-data`, because both contact external services.
+- Writing to a CMS, repository, DNS, robots.txt, sitemap, listings or IndexNow endpoint.
+- Sending data to a third-party connector, paid API or analytics service.
+- Running `--check-external` or `--field-data`.
 - Using `--allow-private` outside local development.
 - Collecting personal data, credentials or client-confidential exports.
-- Making legal, medical or financial claims that require qualified review.
+- Making legal, medical or financial claims requiring qualified review.
+- Testing real transactions, bookings or account changes for agent readiness.
 
-For approved writes, require all four: explicit approval, a dry run, a rollback note, and a post-change verification step.
+For approved writes, require all four: explicit approval, a dry run, a rollback note and post-change verification.
 
 ## 12. Do not
 
 - Do not invent a score, traffic number, ranking, backlink count, search volume or AI citation.
 - Do not present expert assessment as the measured SEARCH score.
-- Do not report a site score from a single-page audit.
+- Do not report a site score from a single page.
 - Do not label a suppressed score as a low score.
-- Do not claim that an unbuilt specialist skill ran.
+- Do not claim a skill or connector ran when it did not.
 - Do not recommend cloaking, doorway pages, PBNs, paid links, fake reviews, scraped content or mass AI spam.
 - Do not promise rankings, rich results, traffic, revenue or AI citations.
 - Do not run invasive scans, bypass authentication, ignore robots or hammer a host.
 - Do not upload client data to an unapproved service.
-- Do not hide limitations in an appendix when they change the conclusion.
-- Do not use a connector result without naming its source and date.
-- Do not turn every finding into a separate project; group by root cause.
+- Do not hide limitations that change the conclusion.
+- Do not turn every finding into a separate project.
 
-## 13. Phase 2 path
+## 13. Agents and plugins
 
-When a request needs capability that Phase 1 does not contain, say so once and offer the closest safe step:
+The pack installs into these hosts through `aseo install --agent <id>`:
 
-| Need | Phase 1 handling | Phase 2 path |
-|---|---|---|
-| Deep schema generation and validation | Page-level schema review in `seo-page` | Specialist structured-data skill |
-| Local listings, reviews, map pack | Business-model context in `seo-audit` and `seo-plan` | Local specialist |
-| Backlink profile and link gaps | Mark not measured; accept a user export as imported evidence | Backlink specialist |
-| Content briefs and clusters | Page-level content review and plan workstreams | Content specialist |
-| Publish, IndexNow, CMS writes | Refuse without an approved change workflow | Publishing specialist |
-| Drift monitoring | Compare run outputs manually | Drift specialist |
-| International architecture | Technical hreflang checks in `seo-technical` | International specialist |
+`claude-code`, `claude-desktop`, `cursor`, `codex` (Codex CLI), `deepseek-harness`, `agent-harness`, `pi`, `hermes-agent`, `gemini-cli`, `antigravity2.0`, `antigravity-cli`, `github-copilot`, `kiro-cli`, `opencode`, `adal`.
+
+DeepSeek Harness uses `.dsh/skills`; Pi uses `.agents/skills`; Hermes Agent uses `.hermes/skills`. Pi project skills require project trust, and Hermes project skills require `hermes skills trust`. T3 Code is a provider orchestrator, not an installer target: install the target for its Claude Code, Codex CLI, OpenCode or Pi provider.
+
+Repository plugin entry points:
+
+| Path | Purpose |
+|---|---|
+| `.claude-plugin/plugin.json` | Claude Code plugin manifest |
+| `.codex-plugin/plugin.json` | Codex CLI plugin manifest |
+| `.cursor-plugin/plugin.json` | Cursor plugin manifest |
+| `.plugin/plugin.json` | Generic plugin manifest |
+| `.agents/plugins/another-seo/plugin.json` | Cross-runtime agent plugin manifest |
+
+Claude Desktop has no reliable project skill auto-discovery. The installer writes an import bundle under `.another-seo/exports/claude-desktop/`; upload it through the app's Skills settings and state that manual step.
 
 ## 14. Self-check before delivering
 
-- [ ] The object and scope are explicit.
-- [ ] The mode is stated.
-- [ ] Measured and expert findings are separated.
-- [ ] The score, if present, comes from `summary.json`, not from prose.
-- [ ] Suppression reasons and coverage are visible when relevant.
+- [ ] The object, scope and mode are explicit.
+- [ ] The primary skill matches the actual question.
+- [ ] Measured, imported, observed and expert findings are separated.
+- [ ] The score, if present, comes from `summary.json`, not prose.
+- [ ] Suppression reasons and coverage are visible.
 - [ ] Every action has an owner, a fix and a verification.
-- [ ] Network opt-ins and writes are disclosed.
+- [ ] Network opt-ins, providers and writes are disclosed.
 - [ ] No guarantee, invented metric or black-hat tactic appears.
 - [ ] Exactly one next action is proposed.

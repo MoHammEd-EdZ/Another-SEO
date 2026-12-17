@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="evidenceTitle evidenceDesc">
+  <title id="evidenceTitle">Evidence stays separated</title>
+  <desc id="evidenceDesc">Five evidence classes: measured by the engine, imported from providers, observed with a date, expert judgment, and unknown. Unknown values are excluded from the score.</desc>
+  <defs>
+    <linearGradient id="evidenceBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#0e1c31"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="430" rx="28" fill="url(#evidenceBg)"/>
+  <rect x="64" y="48" width="4" height="34" rx="2" fill="#2dd4bf"/>
+  <text x="84" y="74" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="750">Evidence stays separated</text>
+  <text x="84" y="100" fill="#8fa1bb" font-family="Segoe UI, Arial, sans-serif" font-size="14">Measured facts outrank opinion. Missing data stays missing, not zero.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="64" y="132" width="1072" height="42" rx="12" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.28"/>
+    <rect x="64" y="132" width="4" height="42" rx="2" fill="#2dd4bf"/>
+    <text x="88" y="159" fill="#5eead4" font-size="14" font-weight="750">Measured</text>
+    <text x="270" y="159" fill="#dbe5f3" font-size="14">Deterministic engine rules and the SEARCH score</text>
+    <text x="1104" y="159" fill="#5eead4" font-size="12" text-anchor="end">can score</text>
+
+    <rect x="64" y="186" width="1072" height="42" rx="12" fill="#60a5fa" fill-opacity="0.10" stroke="#60a5fa" stroke-opacity="0.24"/>
+    <rect x="64" y="186" width="4" height="42" rx="2" fill="#60a5fa"/>
+    <text x="88" y="213" fill="#93c5fd" font-size="14" font-weight="750">Imported</text>
+    <text x="270" y="213" fill="#dbe5f3" font-size="14">Search Console, Bing, PostHog, DataForSEO, backlink exports</text>
+    <text x="1104" y="213" fill="#93c5fd" font-size="12" text-anchor="end">needs a source</text>
+
+    <rect x="64" y="240" width="1072" height="42" rx="12" fill="#a78bfa" fill-opacity="0.10" stroke="#a78bfa" stroke-opacity="0.24"/>
+    <rect x="64" y="240" width="4" height="42" rx="2" fill="#a78bfa"/>
+    <text x="88" y="267" fill="#c4b5fd" font-size="14" font-weight="750">Observed</text>
+    <text x="270" y="267" fill="#dbe5f3" font-size="14">Dated manual checks, SERP and AI-answer samples</text>
+    <text x="1104" y="267" fill="#c4b5fd" font-size="12" text-anchor="end">needs a date</text>
+
+    <rect x="64" y="294" width="1072" height="42" rx="12" fill="#fbbf24" fill-opacity="0.09" stroke="#fbbf24" stroke-opacity="0.22"/>
+    <rect x="64" y="294" width="4" height="42" rx="2" fill="#fbbf24"/>
+    <text x="88" y="321" fill="#fcd34d" font-size="14" font-weight="750">Expert</text>
+    <text x="270" y="321" fill="#dbe5f3" font-size="14">Judgment, review and priorities</text>
+    <text x="1104" y="321" fill="#fcd34d" font-size="12" text-anchor="end">never changes the score</text>
+
+    <rect x="64" y="348" width="1072" height="42" rx="12" fill="#94a3b8" fill-opacity="0.06" stroke="#94a3b8" stroke-opacity="0.18"/>
+    <rect x="64" y="348" width="4" height="42" rx="2" fill="#94a3b8"/>
+    <text x="88" y="375" fill="#cbd5e1" font-size="14" font-weight="750">Unknown</text>
+    <text x="270" y="375" fill="#b6c2d9" font-size="14">Not measured, not imported, not observed</text>
+    <text x="1104" y="375" fill="#94a3b8" font-size="12" text-anchor="end">excluded</text>
+  </g>
+
+  <text x="64" y="418" fill="#70819a" font-family="Segoe UI, Arial, sans-serif" font-size="12">The engine does not measure backlinks, search volume, traffic, revenue or AI citations by itself.</text>
+</svg>

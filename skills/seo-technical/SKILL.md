@@ -7,6 +7,8 @@ description: Use when the user reports crawl, indexation, rendering, canonical, 
 
 Diagnose a named technical symptom, prove the cause with evidence, and change production only through an approved, reversible workflow. A technical audit is not a content strategy and does not produce a site score by itself.
 
+Related skills: `seo-google` and `seo-bing` for engines, `seo-sitemap`, `seo-hreflang` and `seo-schema` for architecture, `seo-images` for delivery, and `seo-publish` for release safety.
+
 ## 1. Scope and inputs
 
 | Input | Why it matters |
@@ -50,7 +52,7 @@ Browser checks where a shell is unavailable or rendering is in question:
 
 Engine limits:
 
-- The Phase 1 engine parses server responses. Do not assume JavaScript execution.
+- The engine parses server responses. Do not assume JavaScript execution.
 - Likely client-rendered pages are marked `unknown`; verify in a browser instead of guessing.
 - Field data requires `--field-data` and remains `unknown` without it.
 - Backlinks, rankings and index coverage are not measured by the engine.
@@ -308,7 +310,7 @@ Severity guidance:
 - Site-wide pattern and prioritization: `seo-audit`.
 - AI crawler access, llms.txt and citation readiness: `seo-geo`.
 - Strategy, owners and sequencing: `seo-plan`.
-- Deep schema, international architecture, logs or drift: Phase 2 specialist; state the gap.
+- Deep schema, international architecture, logs or drift: `seo-schema`, `seo-hreflang`, `seo-drift`. Server-log analysis is not shipped; state the gap.
 
 If shell access is unavailable, use read-only web tools to inspect headers, robots, sitemap and source. Mark rendering, redirects and header checks that could not be performed as `unknown`, set `score: null`, and label findings `source: manual`.
 

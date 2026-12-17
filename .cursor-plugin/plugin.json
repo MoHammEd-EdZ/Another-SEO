@@ -1,0 +1,23 @@
+{
+  "name": "another-seo",
+  "displayName": "Another SEO",
+  "version": "0.2.0",
+  "description": "Open SEO, GEO and AEO operating system: 30 evidence-led skills, five roles and a deterministic audit engine.",
+  "author": {
+    "name": "Another SEO contributors"
+  },
+  "publisher": "Another SEO contributors",
+  "homepage": "https://github.com/MoHammEd-EdZ/Another-SEO",
+  "repository": "https://github.com/MoHammEd-EdZ/Another-SEO",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "ai-search",
+    "agent-skills"
+  ],
+  "skills": "./skills",
+  "rules": "./skills/seo/SKILL.md",
+  "roles": "./roles"
+}

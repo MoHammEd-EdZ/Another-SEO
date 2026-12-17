@@ -1,7 +1,7 @@
 # Another SEO — Universal SEO / GEO / AEO Operating System
 
 **Date:** 2026-12-13
-**Status:** Approved — Phase 1 implemented
+**Status:** Approved — Phase 1 implemented in `0.1.0`; Phase 2 skill catalogue implemented in `0.2.0`, with roles, playbooks and connectors still planned
 **License:** MIT
 **Working name:** Another SEO (`another-seo`), CLI: `aseo`
 **Tagline:** The open SEO, GEO and AEO operating system for any coding agent.
@@ -13,10 +13,10 @@
 **الفكرة:** نبني حزمة مفتوحة المصدر (MIT) تعمل كـ«نظام تشغيل» للسيو والـGEO/AEO، وليست مجرد مجموعة أوامر. تتكوّن من:
 
 1. **محرك حتمي** (Node/TypeScript) يزحف ويحلّل ويقيّم ويولّد تقارير قابلة للتكرار بدون مفاتيح API.
-2. **30 سكيل** (سكيل رئيسي + 29 تخصصي) مكتوبة من الصفر، تعمل عبر 10 أدوات وكيلية.
-3. **20 دورًا متخصصًا** (وكلاء فرعيون) مع محوّلات للأدوات التي تدعم الوكلاء، وبدائل نصية للبقية.
+2. **30 سكيل** (سكيل رئيسي + 29 تخصصي) مكتوبة من الصفر، تعمل عبر 15 هدفًا وكيليًا في الإصدار 0.2.0، إضافة إلى T3 Code عبر مزوّداته.
+3. **20 دورًا متخصصًا** كهدف طويل المدى (شُحن خمسة أدوار في 0.2.0)، مع محوّلات للأدوات التي تدعم الوكلاء، وبدائل نصية للبقية.
 4. **طبقة استراتيجية حقيقية:** منهجية SEARCH، إطار CITE للـGEO، إطار ACT للجاهزية الوكلية، وخطط 90 يومًا وميزانيات ومؤشرات لكل نموذج عمل.
-5. **مثبّت آمن** يدعم `--agent` للأدوات العشر، مع نسخ احتياطي، بيان ملكية، وإلغاء تثبيت نظيف.
+5. **مثبّت آمن** يدعم `--agent` للأهداف الثلاثة عشر، مع نسخ احتياطي، بيان ملكية، وإلغاء تثبيت نظيف.
 6. **ذاكرة مشروع** في `.seo/` لحفظ الأساس، النتائج، الخطط، والتغيّرات (Drift).
 
 **المنهجية:** SEARCH = Structure, Experience, Authority, Relevance, Conversion, Horizon. كل تقرير يبيّن الدرجة، الدليل، الأثر، الجهد، طريقة الإصلاح، وطريقة التحقق. لا أرقام مُختلقة، ولا توصيات عامة، ولا تقنيات سوداء.
@@ -34,16 +34,16 @@ The project exists because most "SEO skills" are prompt collections: they produc
 - **deterministic measurement** (the same inputs produce the same findings),
 - **expert judgment** (context, prioritisation, trade-offs),
 - **real marketing strategy** (plans, budgets, KPIs, owners, cadences),
-- **portability** (works in Claude Code, Cursor, Codex, Gemini CLI, OpenCode, Copilot, Kiro, Antigravity, AdaL),
+- **portability** (works in Claude Code, Claude Desktop, Cursor, Codex CLI, DeepSeek Harness, Agent Harness, Gemini CLI, OpenCode, Copilot, Kiro, Antigravity, AdaL),
 - **honesty** (no invented metrics, no black-hat tactics, no guaranteed rankings).
 
 The intended beneficiary is anyone who owns or operates a website: a local business, an e-commerce store, a SaaS company, a publisher, a freelancer, an agency, or an in-house team. The code and content are public so they can be inspected, forked, taught and improved.
 
 ## 2. Goals
 
-1. **One install, ten agents.** A single installer supports `claude-code`, `cursor`, `gemini-cli`, `codex`, `antigravity2.0`, `antigravity-cli`, `github-copilot`, `kiro-cli`, `opencode`, and `adal`, with project/global installs, dry-run, backup, manifest-based uninstall, and a doctor command.
+1. **One install, fifteen agent targets.** A single installer supports `claude-code`, `claude-desktop`, `cursor`, `codex`, `deepseek-harness`, `agent-harness`, `pi`, `hermes-agent`, `gemini-cli`, `antigravity2.0`, `antigravity-cli`, `github-copilot`, `kiro-cli`, `opencode` and `adal`, with project/global installs, dry-run, backup, manifest-based uninstall, and a doctor command. Claude Desktop receives a manual import bundle. T3 Code is a provider orchestrator, not a target: install for the provider it drives.
 2. **A complete catalogue.** One orchestrator skill (`seo`) plus 29 specialist skills, all original, covering the domains named in the brief.
-3. **Twenty specialist roles.** Portable role prompts plus native subagent adapters where an agent supports them; graceful degradation to prompt-driven roles elsewhere.
+3. **Twenty specialist roles target.** Five roles ship in `0.2.0`; the remaining roles are planned. Portable role prompts plus native subagent adapters where an agent supports them; graceful degradation to prompt-driven roles elsewhere.
 4. **Deterministic audits.** A Node/TypeScript engine that crawls, parses, checks, scores, and writes canonical JSON, Markdown and HTML without requiring a paid API key.
 5. **Strategy that is actionable.** Business-model playbooks, 90-day plans, quarterly roadmaps, budgets, KPI trees, content engines, digital PR plays, and executive reporting templates.
 6. **Evidence over opinion.** Every finding carries rule ID, severity, confidence, evidence, impact, effort, fix, verification, and references. Estimates are labelled as estimates.
@@ -432,7 +432,7 @@ Extract and normalise: status, headers, final URL, redirect chain, HTML language
 
 ### 12.3 Rule catalog
 
-Rules live in typed modules with metadata and tests. A rule is either **engine-deterministic** (directly verifiable from HTTP/HTML/robots/sitemap/schema/exports) or **skill-judgment** (interpretive, stored as expert assessment and excluded from the measured score). Initial catalog (Phase 1 subset in bold; full catalog by Phase 2):
+Rules live in typed modules with metadata and tests. A rule is either **engine-deterministic** (directly verifiable from HTTP/HTML/robots/sitemap/schema/exports) or **skill-judgment** (interpretive, stored as expert assessment and excluded from the measured score). Initial catalog (Phase 1 subset in bold; the 0.2.0 catalogue adds the 24 specialist skills):
 
 - **Structure:** **HTTP status**, **redirects**, **HTTPS**, **robots.txt**, **sitemap**, **indexability**, **canonical**, **title**, **meta description**, **H1/headings**, **internal links**, **broken links** (internal always; external only with `--check-external`), **URL structure**, **duplicate clusters**, **pagination/facets**, **JS rendering detection**, **soft 404**, **mobile viewport**.
 - **Experience:** **TTFB**, **page weight**, **requests**, **image dimensions**, **lazy loading**, **render-blocking assets**, **intrusive interstitials**, **basic accessibility (labels, landmarks, alt text)**; Core Web Vitals field data only when `--field-data` (PSI/CrUX) is enabled, otherwise `unknown`.
@@ -478,13 +478,13 @@ IDs are stable across runs: `sha256(ruleId + normalizedUrl + evidenceKey)` trunc
 
 ### 12.5 Reports
 
-Phase 1: canonical JSON, Markdown, self-contained HTML (no external assets, RTL-ready), CSV findings. The report separates **Measured score** (engine rules) from **Expert assessment** (skill/manual findings), and includes `crawlCoverage`, `evidenceCoverage`, `pillarsScored`, limitations, and every network origin contacted.
-Phase 2: XLSX workbook, PDF (optional Playwright), white-label theme, Arabic report template, full message catalogs.
+Reports: canonical JSON, Markdown, self-contained HTML (no external assets, RTL-ready), CSV findings. The report separates **Measured score** (engine rules) from **Expert assessment** (skill/manual findings), and includes `crawlCoverage`, `evidenceCoverage`, `pillarsScored`, limitations, and every network origin contacted.
+Planned: XLSX workbook, PDF (optional Playwright), white-label theme, Arabic report template, full message catalogs.
 Phase 3: shareable static report bundle and CI annotations.
 
 Report sections: cover, scope and limitations, executive summary, SEARCH scorecard, top risks and top opportunities, findings by pillar, expert assessment, 90-day roadmap, measurement plan, methodology and rule appendix, data provenance.
 
-**Localization contract:** Phase 1 engine strings (rule titles, `whyItMatters`, `fix`, `verify`) are English with stable `i18nKey` fields; the agent translates the narrative into the user's language, and `seo-plan` output is written in the user's language. Full Arabic message catalogs and engine-string translation land in Phase 2. HTML is RTL-ready from Phase 1 so the layout does not need rework.
+**Localization contract:** engine strings (rule titles, `whyItMatters`, `fix`, `verify`) are English with stable `i18nKey` fields; the agent translates the narrative into the user's language, and `seo-plan` output is written in the user's language. Full Arabic message catalogs and engine-string translation remain planned. HTML is RTL-ready so the layout does not need rework.
 
 ## 13. Strategy layer
 
@@ -528,22 +528,27 @@ Each playbook covers: positioning, ICP, demand model, funnel, page-type map, que
 
 ### 14.1 Agent registry
 
-The installer supports the ten requested `--agent` values and maps each to its skill directory. Project installs prefer the shared `.agents/skills/` convention where supported; global installs use the agent's documented directory.
+The installer supports fifteen agent targets and maps each to its skill and role directories. Project installs resolve under the current directory; global installs resolve the same relative paths under the user's home directory.
 
-| Agent | `--agent` | Project path | Global path |
+| Agent | `--agent` | Project skills | Project roles |
 |---|---|---|---|
-| Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
-| Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
-| Gemini CLI | `gemini-cli` | `.agents/skills/` | `~/.gemini/skills/` |
-| Codex | `codex` | `.agents/skills/` | `~/.agents/skills/` |
-| Antigravity 2.0 | `antigravity2.0` | `.agents/skills/` | `~/.gemini/config/skills/` |
-| Antigravity CLI | `antigravity-cli` | `.agents/skills/` | `~/.gemini/config/skills/` |
-| GitHub Copilot | `github-copilot` | `.agents/skills/` | `~/.copilot/skills/` |
-| Kiro CLI | `kiro-cli` | `.kiro/skills/` | `~/.kiro/skills/` |
-| OpenCode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
-| AdaL | `adal` | `.adal/skills/` | `~/.adal/skills/` |
+| Claude Code | `claude-code` | `.claude/skills/` | `.claude/agents/` |
+| Claude Desktop | `claude-desktop` | `.another-seo/exports/claude-desktop/skills/` | `.another-seo/exports/claude-desktop/roles/` |
+| Cursor | `cursor` | `.cursor/skills/` | `.cursor/agents/` |
+| Gemini CLI | `gemini-cli` | `.agents/skills/` | `.agents/roles/` |
+| Codex CLI | `codex` | `.agents/skills/` | `.agents/roles/` |
+| DeepSeek Harness | `deepseek-harness` | `.dsh/skills/` | `.dsh/roles/` |
+| Agent Harness | `agent-harness` | `.agents/skills/` | `.agents/roles/` |
+| Pi | `pi` | `.agents/skills/` | `.agents/roles/` |
+| Hermes Agent | `hermes-agent` | `.hermes/skills/` | `.hermes/roles/` |
+| Antigravity 2.0 | `antigravity2.0` | `.antigravity/skills/` | `.antigravity/agents/` |
+| Antigravity CLI | `antigravity-cli` | `.antigravity/skills/` | `.antigravity/roles/` |
+| GitHub Copilot | `github-copilot` | `.github/skills/` | `.github/agents/` |
+| Kiro CLI | `kiro-cli` | `.kiro/skills/` | `.kiro/agents/` |
+| OpenCode | `opencode` | `.agents/skills/` | `.opencode/agent/` |
+| AdaL | `adal` | `.adal/skills/` | `.adal/roles/` |
 
-Paths are a registry, not hard-coded branches. `--path` supports any other agent, and `--agent all` installs to every detected agent.
+Paths are a registry, not hard-coded branches. `--agent all` installs to every detected target. Claude Desktop receives a manual import bundle, not a native project auto-discovery claim. Pi project skills require project trust, and Hermes Agent project skills require `hermes skills trust`. T3 Code is not a target: install the target for its enabled provider (Claude Code, Codex CLI, OpenCode or Pi).
 
 ### 14.2 Install guarantees
 
@@ -575,7 +580,7 @@ A skill never silently pretends the engine ran.
 | No pack root but npx allowed | CLI via `npx --yes another-seo@<version>` with a warning | — |
 | No network access | — | Static files/exports only; crawl checks unresolved and marked `unknown` |
 
-`aseo doctor` reports every capability, and the report states which mode produced it. “Works in ten agents” means the skill instructions load and can operate in manual mode everywhere; deterministic scoring requires Node and a shell. The installer still installs the files when Node is absent, but tells the user that full mode is unavailable.
+`aseo doctor` reports every capability, and the report states which mode produced it. “Works in fifteen agent targets” means the skill instructions load and can operate in manual mode everywhere; deterministic scoring requires Node and a shell. The installer still installs the files when Node is absent, but tells the user that full mode is unavailable.
 
 ## 15. Safety, ethics and compliance
 
@@ -601,7 +606,7 @@ A skill never silently pretends the engine ran.
 
 - **Unit tests** for URL handling, parsing, each rule, scoring, redaction and SSRF guards.
 - **Golden tests** on static fixtures: same input and config produce byte-identical findings (excluding timestamps).
-- **Installer tests** in temporary homes for all ten agents: install, reinstall, conflict backup, doctor, uninstall, idempotency.
+- **Installer tests** in temporary homes for all fifteen agent targets: install, reinstall, conflict backup, doctor, uninstall, idempotency.
 - **Schema tests** for config, findings, reports, plans and manifest.
 - **Skill lint** for frontmatter, trigger quality, broken links, line limits and banned claims.
 - **Report tests** for Markdown/HTML validity, RTL rendering and XSS sanitisation.
@@ -614,21 +619,23 @@ A skill never silently pretends the engine ran.
 
 - Repo, license, governance docs, CI, package skeleton.
 - Core: fetcher, robots, sitemap, HTML parser, link graph, canonical/status/redirect/title/meta/headings/images/schema/hreflang/llms/AI-crawler rules, SEARCH scoring with evidence thresholds, JSON/Markdown/HTML reports, `.seo/` state.
-- Installer: ten agents, project/global, dry-run, backup, manifest, doctor, uninstall.
+- Installer: ten original agents (fifteen targets in `0.2.0`), project/global, dry-run, backup, manifest, doctor, uninstall.
 - Skills: `seo`, `seo-audit`, `seo-page`, `seo-technical`, `seo-geo`, `seo-plan`.
 - Roles: `seo-strategist`, `seo-technical`, `seo-performance`, `seo-crawl`, `seo-reporter`.
 - Strategy: SEARCH/CITE/ACT/FLOW frameworks, SaaS and local playbooks, 90-day plan and measurement templates.
 - Docs: English README/quickstart/methodology + Arabic README; documented degraded/manual mode.
 - Exit criteria: install in OpenCode and Claude Code; audit a real site end-to-end; deterministic golden test; installer tests pass; thin-evidence pillars show “Insufficient evidence” instead of a number; external network calls off by default; a report a consultant would show a client.
 
-### Phase 2 — Full catalogue (`0.5.0`)
+### Phase 2 — Skill catalogue (`0.2.0` shipped)
 
-- Remaining 24 skills and 15 roles.
-- All seven playbooks, all templates, Arabic report output and message catalogs.
-- Schema generation, content briefs, clustering, SXO, competitor pages, local/maps, e-commerce/Shopify, international, backlinks, drift, programmatic, publish, images, Bing.
-- XLSX and PDF reporting.
-- Full rule catalog and fixtures per business model.
-- Exit criteria: every skill has a tested **readiness or import** happy path; a full audit runs with the catalogue; docs cover every command.
+- The remaining 24 skills shipped, bringing the catalogue to 30. The 15 additional roles are deferred.
+- Schema generation, content briefs, clustering, SXO, competitor pages, local/maps, e-commerce/Shopify, international, backlinks, drift, programmatic, publish, images and Bing are covered in `readiness`, `import` or `manual` mode.
+- Claude Desktop, DeepSeek Harness, Agent Harness, Pi and Hermes Agent were added, and plugin manifests were added for the requested hosts. DeepSeek Harness writes its native `.dsh/skills`, Pi writes `.agents/skills`, and Hermes Agent writes `.hermes/skills`.
+- T3 Code is documented as a provider bridge: install the target for its Claude Code, Codex CLI, OpenCode or Pi provider. No `t3-code` target is claimed.
+- `package.json` exposes the pack as a Pi package with `pi.skills` and the `pi-package` keyword.
+- The five role prompts and the SaaS/Local playbooks remain the installed strategy layer; all seven playbooks, Arabic report catalogues, XLSX and PDF reporting are deferred.
+- Full rule catalog and fixtures per business model are still planned.
+- Exit criteria for `0.2.0`: 30 skills pass lint; the router covers every skill; installer tests cover fifteen targets; plugin manifests resolve; docs describe the catalogue and its limits.
 
 ### Data modes before live connectors
 
@@ -676,14 +683,14 @@ Every data-dependent skill supports three modes, and reports which one produced 
 - **Install model:** canonical pack plus thin skill wrappers with a generated `.aseo-root`.
 - **State:** `.seo/` project folder, git-friendly, no secrets.
 - **Safety:** read-only default, explicit approval for writes, paid API guard, no black-hat.
-- **Scope:** 30 skills, 20 roles, 7 playbooks, 3 phases; Phase 1 is the first shippable release.
+- **Scope:** 30 skills shipped in `0.2.0`; 20 roles and 7 playbooks remain targets; 3 phases.
 - **Score boundary:** the measured SEARCH score uses deterministic engine rules only; expert assessment is separate and cannot alter it.
 - **Roll-up:** page-scoped rules contribute once via their pass rate; site-scoped rules are binary; critical caps apply per scope.
 - **Evidence:** `unknown` is excluded; pillars need ≥ 3 evidenced rules and ≥ 50% evidenced weight; incomplete baselines suppress the overall score.
 - **Network:** audited origin only by default; external-link checks, PSI/CrUX and all connectors are opt-in and logged.
 - **Data modes:** readiness and import before live; no backlink index; no Maps scraping; writes require approval.
 - **Degraded mode:** manual checklist with `score: null` when Node/shell/pack is unavailable.
-- **Localization:** English engine strings with stable `i18nKey` in Phase 1; agent-translated narrative; full Arabic catalogs in Phase 2.
+- **Localization:** English engine strings with stable `i18nKey`; agent-translated narrative, including Arabic RTL reports; full Arabic catalogs remain planned.
 
 ## 21. What is deliberately left to the builder
 
@@ -702,11 +709,11 @@ A separate builder review raised seven questions; each is resolved here and refl
 
 1. **Engine vs judgment boundary.** Engine = facts and mechanical findings only; skill = expert assessment stored separately. The measured score cannot be changed by a skill. `aseo audit` produces the measured audit and rule-based actions; `seo-plan` adds strategy, budgets and owners. Golden tests cover engine output; judgment is rubric-evaluated.
 2. **Page-to-site roll-up.** Page-scoped rules contribute once via pass rate; site-scoped rules are binary; pillar scores are rule-weight normalised, not URL-count normalised. Critical caps apply per scope. Comparability depends on coverage and is disclosed.
-3. **Thin evidence.** `unknown` is excluded; a pillar needs ≥ 3 evidenced rules and ≥ 50% evidenced weight. Fewer than 4 scored pillars or < 60% total coverage suppresses the overall score. Phase 1 Authority uses on-page trust/E-E-A-T evidence; backlinks remain `not measured` until an import or connector. Experience uses lab/HTML evidence; CWV field data is opt-in.
-4. **Phase 1 network.** Audited origin only by default. External-link checks (`--check-external`), PSI/CrUX (`--field-data`) and all connectors are opt-in and logged. “Offline core” means no mandatory third-party calls, not that crawling is offline. Lighthouse Agentic Browsing is an optional Phase 3 adapter.
+3. **Thin evidence.** `unknown` is excluded; a pillar needs ≥ 3 evidenced rules and ≥ 50% evidenced weight. Fewer than 4 scored pillars or < 60% total coverage suppresses the overall score. Authority uses on-page trust/E-E-A-T evidence; backlinks remain `not measured` until an import or connector. Experience uses lab/HTML evidence; CWV field data is opt-in.
+4. **Network.** Audited origin only by default. External-link checks (`--check-external`), PSI/CrUX (`--field-data`) and all connectors are opt-in and logged. “Offline core” means no mandatory third-party calls, not that crawling is offline. Lighthouse Agentic Browsing is an optional future adapter.
 5. **Connector-dependent skills.** Three modes: `readiness` (Phase 2), `import` (Phase 2), `live` (Phase 3). Phase 2 exit requires a tested readiness or import path per skill, not a live API. No Google Maps scraping and no proprietary backlink index.
 6. **Engine prerequisite.** Full deterministic mode requires Node ≥ 20 and a shell. Otherwise skills run a manual checklist, mark `engine: unavailable`, set `score: null`, and emit `source: manual` findings. `doctor` reports capabilities.
-7. **Localization.** Phase 1: English engine strings + `i18nKey`, agent-translated narrative, Arabic `seo-plan` output, RTL-ready HTML. Phase 2: full Arabic message catalogs and report template. This avoids retrofitting i18n later.
+7. **Localization.** English engine strings + `i18nKey`, agent-translated narrative, Arabic `seo-plan` output, RTL-ready HTML. Full Arabic message catalogs and report templates remain planned. This avoids retrofitting i18n later.
 
 ## 23. Approval
 

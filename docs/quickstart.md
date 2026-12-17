@@ -27,7 +27,7 @@ node dist/cli.js version
 Expected:
 
 ```text
-another-seo 0.1.0
+another-seo 0.2.0
 ```
 
 The build writes `dist/cli.js`. The package also declares an `aseo` binary, so a global or local install exposes the shorter command.
@@ -103,7 +103,7 @@ node dist/cli.js audit https://example.com --max-pages 50 --model saas
 node dist/cli.js audit https://example.com --max-pages 50 --model local
 ```
 
-Supported models: `saas`, `local`, `ecommerce`, `publisher`, `agency`, `marketplace`, `default`. Phase 1 playbooks cover SaaS and Local; other models use generic weights until their playbook ships.
+Supported models: `saas`, `local`, `ecommerce`, `publisher`, `agency`, `marketplace`, `default`. Playbooks cover SaaS and Local; other models use generic weights until their playbook ships.
 
 ## 7. Audit a local development site
 
@@ -148,7 +148,7 @@ node dist/cli.js install --agent claude-code --scope project --dry-run
 node dist/cli.js install --agent claude-code --scope project
 ```
 
-Then reload or restart the agent and ask it to use the `seo` skill. See [agents.md](agents.md) for all ten agents and paths.
+Then reload or restart the agent and ask it to use the `seo` skill. See [agents.md](agents.md) for all fifteen agent targets, the T3 Code provider bridge, plugin manifests and paths.
 
 ## 11. Arabic reports
 
@@ -156,7 +156,7 @@ Then reload or restart the agent and ask it to use the `seo` skill. See [agents.
 node dist/cli.js audit https://example.com --max-pages 50 --lang ar
 ```
 
-The HTML report sets `dir="rtl"`. Engine strings remain English in Phase 1 with stable `i18nKey` values; translate the narrative around the measured facts.
+The HTML report sets `dir="rtl"`. Engine strings remain English in this release with stable `i18nKey` values; translate the narrative around the measured facts.
 
 ## 12. Manual mode
 

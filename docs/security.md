@@ -16,7 +16,7 @@ Out of scope:
 - Vulnerabilities in third-party websites being audited.
 - Host agent sandbox escapes.
 - npm registry compromise.
-- Paid third-party APIs or connectors not shipped in Phase 1.
+- Paid third-party APIs or connectors not shipped in this release.
 
 ## 2. Assets
 
@@ -103,8 +103,7 @@ No prompt-injection filter is perfect. The primary control is the human approval
 
 ## 8. Secrets and data handling
 
-- Phase 1 reads no credentials.
-- Connectors in later phases must read credentials from environment variables or an OS keychain, never from a committed file.
+- The core CLI reads no credentials. Provider skills operate in readiness, import or manual mode; a future live connector must read credentials from environment variables or an OS keychain, never from a committed file.
 - `.seo/` must not contain secrets. Add it to `.gitignore` if it holds client data.
 - Reports redact query parameters that look sensitive; review URLs before sharing.
 - Use a retention period for run history and backups.
@@ -124,7 +123,7 @@ Do not run install commands with elevated privileges. Prefer project scope.
 
 ## 10. Writes and external actions
 
-Phase 1 is read-only by default. The following require explicit approval, a dry run, a rollback note and verification:
+The pack is read-only by default. The following require explicit approval, a dry run, a rollback note and verification:
 
 - CMS or repository changes.
 - DNS, robots.txt, sitemap or redirect changes.

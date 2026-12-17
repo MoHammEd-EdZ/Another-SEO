@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="agentsArTitle agentsArDesc">
+  <title id="agentsArTitle">15 أداة بثلاث طرق تحميل</title>
+  <desc id="agentsArDesc">ثلاثة مضيفين بوكلاء فرعيين أصليين، وأحد عشر بوضع التوجيه، ومضيف واحد بالاستيراد اليدوي، مع تكامل T3 Code عبر مزوّداته. انضم Pi وHermes Agent إلى الأهداف الموثقة.</desc>
+  <defs>
+    <linearGradient id="agentsArBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#0e1d33"/>
+    </linearGradient>
+    <linearGradient id="nativeArFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="promptArFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="manualArFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#d8b4fe"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="28" fill="url(#agentsArBg)"/>
+  <rect x="1136" y="52" width="4" height="38" rx="2" fill="#60a5fa"/>
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="1112" y="80" fill="#f8fafc" font-size="30" font-weight="750">15 أداة، ثلاث طرق تحميل</text>
+    <text x="1112" y="108" fill="#8fa1bb" font-size="15">الحزمة نفسها. المضيف يقرر: سياق مستقل للدور، أم تشغيل كنص توجيه؟</text>
+  </g>
+
+  <rect x="896" y="148" width="240" height="38" rx="19" fill="url(#nativeArFill)"/>
+  <rect x="152" y="148" width="744" height="38" rx="10" fill="url(#promptArFill)"/>
+  <rect x="64" y="148" width="88" height="38" rx="19" fill="url(#manualArFill)"/>
+
+  <text x="1116" y="173" fill="#062d2b" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="14" font-weight="750" direction="rtl" text-anchor="start">3 أصلية</text>
+  <text x="524" y="173" fill="#082f49" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="14" font-weight="750">11 وضع توجيه</text>
+  <text x="108" y="173" fill="#2e1065" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13" font-weight="750" text-anchor="middle">1</text>
+
+  <rect x="826" y="228" width="310" height="176" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+  <rect x="418" y="228" width="384" height="176" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+  <rect x="64" y="228" width="330" height="176" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="1116" y="272" fill="#5eead4" font-size="32" font-weight="750">3</text>
+    <text x="1080" y="270" fill="#dbe5f3" font-size="15" font-weight="700">وكلاء فرعيون أصليون</text>
+    <text x="1116" y="308" fill="#9fb0c8" font-size="13">Claude Code</text>
+    <text x="1116" y="334" fill="#9fb0c8" font-size="13">GitHub Copilot</text>
+    <text x="1116" y="360" fill="#9fb0c8" font-size="13">OpenCode</text>
+    <text x="1116" y="388" fill="#70819a" font-size="11">كل دور يستطيع العمل بسياقه المستقل</text>
+  </g>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="782" y="268" fill="#93c5fd" font-size="32" font-weight="750">11</text>
+    <text x="746" y="266" fill="#dbe5f3" font-size="15" font-weight="700">وضع التوجيه</text>
+    <text x="782" y="300" fill="#9fb0c8" font-size="13">Cursor  ·  Codex CLI  ·  DeepSeek Harness</text>
+    <text x="782" y="324" fill="#9fb0c8" font-size="13">Agent Harness  ·  Pi  ·  Hermes Agent</text>
+    <text x="782" y="348" fill="#9fb0c8" font-size="13">Gemini CLI  ·  Kiro CLI  ·  Antigravity 2.0</text>
+    <text x="782" y="372" fill="#9fb0c8" font-size="13">Antigravity CLI  ·  AdaL</text>
+    <text x="782" y="394" fill="#70819a" font-size="11">أدوار متتابعة كنصوص توجيه؛ لا ادعاء توازٍ</text>
+  </g>
+
+  <g font-family="Segoe UI, Tahoma, Arial, sans-serif" direction="rtl" text-anchor="start">
+    <text x="374" y="272" fill="#d8b4fe" font-size="32" font-weight="750">1</text>
+    <text x="338" y="270" fill="#dbe5f3" font-size="15" font-weight="700">استيراد يدوي</text>
+    <text x="374" y="308" fill="#9fb0c8" font-size="13">Claude Desktop</text>
+    <text x="374" y="334" fill="#70819a" font-size="11">المثبّت يكتب حزمة استيراد</text>
+    <text x="374" y="354" fill="#70819a" font-size="11">وأنت تستوردها من التطبيق</text>
+  </g>
+
+  <rect x="64" y="438" width="1072" height="48" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="1116" y="466" fill="#8fa1bb" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" direction="rtl" text-anchor="start">15 هدفًا + T3 Code</text>
+  <text x="884" y="466" fill="#dbe5f3" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13" text-anchor="end">Pi وHermes Agent وT3 Code</text>
+
+  <text x="1136" y="516" fill="#70819a" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="12" direction="rtl" text-anchor="start">Claude Desktop استيراد يدوي، وPi وHermes Agent يحتاجان توثيق المشروع.</text>
+  <text x="64" y="516" fill="#94a3b8" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="12">Another SEO 0.2.0</text>
+</svg>

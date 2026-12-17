@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Another SEO</title>
+  <desc id="heroDesc">The open SEO, GEO and AEO operating system for coding agents: 30 skills, 15 agent targets, 5 roles and 6 SEARCH pillars.</desc>
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#10233d"/>
+    </linearGradient>
+    <linearGradient id="heroAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.52" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <pattern id="heroGrid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <filter id="heroSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#heroBg)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#heroGrid)"/>
+  <circle cx="1015" cy="42" r="190" fill="#2dd4bf" opacity="0.08" filter="url(#heroSoftGlow)"/>
+  <circle cx="1130" cy="360" r="170" fill="#8b5cf6" opacity="0.10" filter="url(#heroSoftGlow)"/>
+  <rect x="64" y="58" width="88" height="4" rx="2" fill="url(#heroAccent)"/>
+
+  <text x="64" y="100" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3.2">ANOTHER SEO / 0.2.0</text>
+  <text x="64" y="164" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.2">The open <tspan fill="#5eead4">SEO</tspan>, <tspan fill="#7dd3fc">GEO</tspan> &amp; <tspan fill="#c4b5fd">AEO</tspan></text>
+  <text x="64" y="216" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.2">operating system for agents</text>
+  <text x="64" y="260" fill="#b6c2d9" font-family="Segoe UI, Arial, sans-serif" font-size="19">30 evidence-led skills. 15 agent targets. One deterministic audit engine.</text>
+  <text x="64" y="292" fill="#7f8ea8" font-family="Segoe UI, Arial, sans-serif" font-size="15">Measure first. Keep judgment separate. Never invent the missing data.</text>
+
+  <rect x="64" y="348" width="404" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.10"/>
+  <text x="84" y="371" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">MIT licensed  ·  Node 20+  ·  Read-only by default</text>
+
+  <rect x="716" y="58" width="420" height="326" rx="24" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="716" y="58" width="420" height="5" rx="2.5" fill="url(#heroAccent)" opacity="0.9"/>
+
+  <text x="752" y="106" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">WHAT SHIPS TOGETHER</text>
+
+  <text x="752" y="164" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="750">30</text>
+  <text x="752" y="188" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="13">skills</text>
+
+  <text x="944" y="164" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="750">15</text>
+  <text x="944" y="188" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="13">agent targets</text>
+
+  <line x1="752" y1="220" x2="1098" y2="220" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <text x="752" y="270" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="750">5</text>
+  <text x="752" y="294" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="13">specialist roles</text>
+
+  <text x="944" y="270" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="750">6</text>
+  <text x="944" y="294" fill="#9fb0c8" font-family="Segoe UI, Arial, sans-serif" font-size="13">SEARCH pillars</text>
+
+  <rect x="752" y="326" width="346" height="32" rx="16" fill="#2dd4bf" fill-opacity="0.10" stroke="#2dd4bf" stroke-opacity="0.22"/>
+  <text x="770" y="347" fill="#99f6e4" font-family="Segoe UI, Arial, sans-serif" font-size="12">4 frameworks  ·  2 playbooks  ·  3 templates  ·  5 plugin manifests</text>
+</svg>

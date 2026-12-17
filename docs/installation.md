@@ -11,6 +11,8 @@ Another SEO ships as an npm package and as a repository you can run locally. The
 | Disk | A few MB | Pack, reports and dependencies. |
 | Network | Target origin only by default | External checks are opt-in. |
 
+The engine and installer require Node.js 20 or later. Pi itself requires a current Node.js release; T3 Code's Pi provider documents Pi 0.84.3+ with Node.js 22.19+. Use the newer Node.js for Pi while keeping Another SEO's own minimum at 20+.
+
 ## Install options
 
 ### 1. Run with npx (after npm publication)
@@ -75,15 +77,76 @@ Supported agents and project skill directories:
 | Agent | ID | Project skills | Roles directory | Native subagents |
 |---|---|---|---|---|
 | Claude Code | `claude-code` | `.claude/skills` | `.claude/agents` | yes |
+| Claude Desktop | `claude-desktop` | `.another-seo/exports/claude-desktop/skills` | `.another-seo/exports/claude-desktop/roles` | no, manual import |
 | Cursor | `cursor` | `.cursor/skills` | `.cursor/agents` | no |
+| Codex CLI | `codex` | `.agents/skills` | `.agents/roles` | no |
+| DeepSeek Harness | `deepseek-harness` | `.dsh/skills` | `.dsh/roles` | no |
+| Agent Harness | `agent-harness` | `.agents/skills` | `.agents/roles` | no |
+| Pi | `pi` | `.agents/skills` | `.agents/roles` | no |
+| Hermes Agent | `hermes-agent` | `.hermes/skills` | `.hermes/roles` | no |
 | Gemini CLI | `gemini-cli` | `.agents/skills` | `.agents/roles` | no |
-| Codex | `codex` | `.agents/skills` | `.agents/roles` | no |
 | Antigravity 2.0 | `antigravity2.0` | `.antigravity/skills` | `.antigravity/agents` | no |
 | Antigravity CLI | `antigravity-cli` | `.antigravity/skills` | `.antigravity/roles` | no |
 | GitHub Copilot | `github-copilot` | `.github/skills` | `.github/agents` | yes |
 | Kiro CLI | `kiro-cli` | `.kiro/skills` | `.kiro/agents` | no |
 | OpenCode | `opencode` | `.agents/skills` | `.opencode/agent` | yes |
 | AdaL | `adal` | `.adal/skills` | `.adal/roles` | no |
+
+Codex CLI, Agent Harness, Gemini CLI, OpenCode and Pi share the `.agents/skills` alias. The manifest tracks each target separately, and uninstall removes shared skill files only when the last owning target is removed. DeepSeek Harness writes its native `.dsh/skills` root, and Hermes Agent writes `.hermes/skills`.
+
+### Claude Desktop
+
+Claude Desktop has no verified project-level skill auto-discovery. Install writes a manual import bundle:
+
+```bash
+aseo install --agent claude-desktop --scope project
+```
+
+Then open the app's Skills settings and import `.another-seo/exports/claude-desktop/skills/`. The menu label and archive format can change; follow the current app documentation. Do not claim the desktop app reads the repository automatically.
+
+### DeepSeek Harness
+
+The installer writes the native project skill root:
+
+```bash
+aseo install --agent deepseek-harness --scope project
+```
+
+Skills go to `.dsh/skills` and roles to `.dsh/roles`. DeepSeek Harness ranks `.dsh/skills` above `.agents/skills` and supports `<name>/SKILL.md` bundles. It is in developer preview, so verify discovery in the installed version. See [agents.md](agents.md#deepseek-harness).
+
+### Pi
+
+```bash
+aseo install --agent pi --scope project
+```
+
+Pi reads `.agents/skills` from the working directory through its ancestors, stopping at the repository root; global installs use `~/.agents/skills`. Trust the project if Pi prompts, use `/skill:seo` to force loading and `/reload` after edits. `package.json` also exposes the pack as a Pi package with `pi.skills` and the `pi-package` keyword. See [agents.md](agents.md#pi).
+
+### Hermes Agent
+
+```bash
+aseo install --agent hermes-agent --scope project
+hermes skills trust
+```
+
+Skills go to `.hermes/skills` and roles to `.hermes/roles`; global installs use `~/.hermes/skills`. Project skills require `hermes skills trust` before Hermes loads them. Use `/reload skills` to refresh slash commands. See [agents.md](agents.md#hermes-agent).
+
+### T3 Code
+
+T3 Code is a provider orchestrator, not a direct installer target. Install the target for the provider you enable in T3 Code:
+
+| T3 Code provider | Installer target |
+|---|---|
+| Claude (Claude Code) | `claude-code` |
+| Codex | `codex` |
+| OpenCode | `opencode` |
+| Pi | `pi` |
+
+For Pi, trust the project folder with `/trust` before starting a T3 Code thread. T3 Code's `disabledSkills` setting applies only to Claude, Codex and OpenCode. There is no `t3-code` target and no claimed automatic plugin loading. See [agents.md](agents.md#t3-code-provider-bridge).
+
+### Plugin manifests
+
+The repository also ships `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.plugin/plugin.json` and `.agents/plugins/another-seo/plugin.json`. These describe the same 30 skills and five roles. They are optional host entry points; `aseo install` remains the supported path when a host does not load the manifest format. The Pi package metadata in `package.json` is a separate, verified package route and is documented under [Pi](agents.md#pi).
 
 ### Project scope
 
